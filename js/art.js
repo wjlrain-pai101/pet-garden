@@ -2650,3 +2650,120 @@ Object.assign(CARD_BG, {
       <path d="M24 166 v-18 M276 166 v-18" stroke-width="3"/><ellipse cx="24" cy="142" rx="7" ry="9" fill="${C.red}" stroke-width="1.600"/><ellipse cx="276" cy="142" rx="7" ry="9" fill="${C.yellow}" stroke-width="1.600"/>`;
   }
 });
+
+/* ==========================================================
+ *  第九批：小蜥蜴、变色龙等六只宠物，还有书的封面
+ * ========================================================== */
+Object.assign(PETS, {
+  lizard:    { name: '小蜥蜴', defName: '豆豆', desc: '晒着太阳打瞌睡',     fav: 'pea',      talent: '翻跟头', talentIcon: 'sparkle', trick: 'trick-flip', eyes: [76, 124, 76],  hat: [100, 48] },
+  chameleon: { name: '变色龙', defName: '七七', desc: '心情一变，颜色也变', fav: 'cherry',   talent: '转圈圈', talentIcon: 'sparkle', trick: 'trick-spin', eyes: [74, 126, 84],  hat: [100, 18] },
+  turtle:    { name: '小乌龟', defName: '慢慢', desc: '慢吞吞但从不放弃',   fav: 'cucumber', talent: '打滚',   talentIcon: 'sparkle', trick: 'trick-roll', eyes: [80, 120, 82],  hat: [100, 46] },
+  crocodile: { name: '小鳄鱼', defName: '牙牙', desc: '笑起来牙齿亮晶晶',   fav: 'dumpling', talent: '转圈圈', talentIcon: 'sparkle', trick: 'trick-spin', eyes: [76, 124, 64],  hat: [100, 42] },
+  bat:       { name: '小蝙蝠', defName: '夜夜', desc: '倒挂着也能睡觉',     fav: 'peach',    talent: '拍翅膀', talentIcon: 'sparkle', trick: 'flap',       eyes: [80, 120, 104], hat: [100, 80], fly: true },
+  otter:     { name: '小水獭', defName: '漂漂', desc: '爱抱着贝壳漂在水上', fav: 'sushi',    talent: '打滚',   talentIcon: 'sparkle', trick: 'trick-roll', eyes: [78, 122, 84],  hat: [100, 46] }
+});
+Object.assign(PET_DRAW, {
+  lizard(m) {
+    const e = PETS.lizard.eyes, g = '#B5D99C', d = '#8DBF76';
+    const tail = 'M136 168 q46 2 44 -40 q-2 -26 -24 -22';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="15"/><path class="tail" d="${tail}" stroke="${g}" stroke-width="9"/>
+      <ellipse cx="100" cy="152" rx="40" ry="33" fill="${g}"/>
+      <ellipse cx="100" cy="160" rx="23" ry="21" fill="${C.cream}" stroke="none"/>
+      <ellipse cx="59" cy="150" rx="9" ry="6.500" fill="${g}"/><ellipse cx="141" cy="150" rx="9" ry="6.500" fill="${g}"/>
+      <ellipse cx="78" cy="182" rx="15" ry="8" fill="${d}"/><ellipse cx="122" cy="182" rx="15" ry="8" fill="${d}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="19" fill="${g}"/><circle cx="${e[1]}" cy="${e[2]}" r="19" fill="${g}"/>
+      <path d="M100 56 Q150 56 158 92 Q160 126 100 130 Q40 126 42 92 Q50 56 100 56Z" fill="${g}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="16" fill="${g}" stroke="none"/><circle cx="${e[1]}" cy="${e[2]}" r="16" fill="${g}" stroke="none"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="11" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="11" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5.5)}${_eye(e[1], e[2], m, 5.5)}${_blush(56, 144, 102)}
+      <circle cx="100" cy="64" r="4" fill="${d}" stroke="none"/><circle cx="88" cy="70" r="3" fill="${d}" stroke="none"/><circle cx="112" cy="70" r="3" fill="${d}" stroke="none"/>
+      <path d="M94 101 v.100 M106 101 v.100" stroke-width="3"/>
+      ${_mouth(100, 106, m)}`;
+  },
+  chameleon(m) {
+    const e = PETS.chameleon.eyes;
+    const col = { joy: '#F3D36B', eat: '#F0B46A', sad: '#8FB7CC', sleep: '#B7A3CC', cold: '#A9CDD9', tummy: '#C9D49A', throat: '#D9C79A', fever: '#E8958A' }[m] || '#9DCB8A';   // 心情不一样，颜色就不一样
+    const tail = 'M136 166 q40 2 40 -32 q-2 -24 -22 -22 q-14 2 -12 16 q2 10 12 8', st = 'rgba(107,79,58,.2)';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="14"/><path class="tail" d="${tail}" stroke="${col}" stroke-width="8"/>
+      <ellipse cx="100" cy="152" rx="42" ry="34" fill="${col}"/>
+      <path d="M76 126 q-6 24 0 50 M124 126 q6 24 0 50" stroke="${st}" stroke-width="7"/>
+      <ellipse cx="100" cy="160" rx="22" ry="21" fill="${C.cream}" stroke="none"/>
+      <ellipse cx="80" cy="182" rx="14" ry="8" fill="${col}"/><ellipse cx="120" cy="182" rx="14" ry="8" fill="${col}"/>
+      <path d="M64 66 Q70 14 100 12 Q130 14 136 66Z" fill="${col}"/><path d="M100 14 V50 M84 24 L92 52 M116 24 L108 52" stroke="${st}" stroke-width="5"/>
+      <ellipse cx="100" cy="90" rx="52" ry="44" fill="${col}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="18" fill="${col}"/><circle cx="${e[1]}" cy="${e[2]}" r="18" fill="${col}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5)}${_eye(e[1], e[2], m, 5)}${_blush(52, 148, 110)}
+      <path d="M95 106 v.100 M105 106 v.100" stroke-width="2.600"/>
+      ${_mouth(100, 111, m)}`;
+  },
+  turtle(m) {
+    const e = PETS.turtle.eyes, g = '#A9CC8E', d = '#7FAE6E';
+    return `
+      <ellipse cx="100" cy="146" rx="57" ry="44" fill="#B98A5E"/>
+      <path d="M100 103 v86 M48 132 h104 M54 164 h92 M72 106 L60 132 M128 106 L140 132" stroke="#8C6B4A" stroke-width="2.400"/>
+      <ellipse cx="49" cy="152" rx="12" ry="8" fill="${g}"/><ellipse cx="151" cy="152" rx="12" ry="8" fill="${g}"/>
+      <ellipse cx="74" cy="183" rx="15" ry="8" fill="${g}"/><ellipse cx="126" cy="183" rx="15" ry="8" fill="${g}"/>
+      <ellipse cx="100" cy="156" rx="34" ry="28" fill="#F3E3A8"/><path d="M100 130 v52 M70 150 h60 M74 168 h52" stroke="#D9C27A" stroke-width="2"/>
+      <ellipse cx="100" cy="84" rx="44" ry="40" fill="${g}"/>
+      <circle cx="70" cy="66" r="4" fill="${d}" stroke="none"/><circle cx="132" cy="62" r="5" fill="${d}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(62, 138, 98)}
+      ${_mouth(100, 98, m)}`;
+  },
+  crocodile(m) {
+    const e = PETS.crocodile.eyes, g = '#8FBF7A', d = '#6FA060';
+    const grin = m === 'normal' || m === 'happy' || m === 'joy' || m === 'sleep';
+    return `
+      <path class="tail" d="M134 174 Q182 180 188 134 L177 141 L172 128 L162 139 L155 128 Q150 152 134 152Z" fill="${g}"/>
+      <ellipse cx="100" cy="152" rx="42" ry="34" fill="${g}"/>
+      <ellipse cx="100" cy="160" rx="24" ry="22" fill="${C.cream}" stroke="none"/>
+      <path d="M84 150 h32 M82 160 h36 M86 170 h28" stroke="#E0D2A8" stroke-width="2"/>
+      <ellipse cx="80" cy="182" rx="15" ry="8" fill="${d}"/><ellipse cx="120" cy="182" rx="15" ry="8" fill="${d}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="17" fill="${g}"/><circle cx="${e[1]}" cy="${e[2]}" r="17" fill="${g}"/>
+      <path d="M100 58 Q144 58 150 84 Q168 94 164 114 Q158 132 100 132 Q42 132 36 114 Q32 94 50 84 Q56 58 100 58Z" fill="${g}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="14" fill="${g}" stroke="none"/><circle cx="${e[1]}" cy="${e[2]}" r="14" fill="${g}" stroke="none"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5)}${_eye(e[1], e[2], m, 5)}${_blush(52, 148, 100)}
+      <path d="M88 96 v.100 M112 96 v.100" stroke-width="3.400"/>
+      ${grin ? `<path d="M56 113 l6 8 l6 -7 l6 8 l6 -7 M144 113 l-6 8 l-6 -7 l-6 8 l-6 -7" fill="#fff" stroke-width="1.600"/><path d="M46 112 Q100 126 154 112" stroke-width="2.600"/>` : _mouth(100, 110, m)}`;
+  },
+  bat(m) {
+    const e = PETS.bat.eyes, p = '#9484B0', d = '#75668F', f = '#EDE4F5';
+    return `
+      <g transform="rotate(6 56 120)"><path class="wing wl" d="M62 100 Q22 78 4 106 Q16 108 20 122 Q30 114 37 130 Q47 122 58 140Z" fill="${d}"/></g>
+      <g transform="rotate(-6 144 120)"><path class="wing wr" d="M138 100 Q178 78 196 106 Q184 108 180 122 Q170 114 163 130 Q153 122 142 140Z" fill="${d}"/></g>
+      <path d="M86 176 v8 m-6 0 h12 M114 176 v8 m-6 0 h12" stroke="${d}" stroke-width="4"/>
+      <path d="M66 82 L58 34 L94 66Z" fill="${p}"/><path d="M70 72 L66 48 L84 64Z" fill="${C.pink}" stroke="none"/>
+      <path d="M134 82 L142 34 L106 66Z" fill="${p}"/><path d="M130 72 L134 48 L116 64Z" fill="${C.pink}" stroke="none"/>
+      <ellipse cx="100" cy="128" rx="46" ry="50" fill="${p}"/>
+      <ellipse cx="100" cy="148" rx="26" ry="25" fill="${f}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(62, 138, 120)}
+      <ellipse cx="100" cy="114" rx="4.500" ry="3.500" fill="${C.line}" stroke="none"/>
+      ${_mouth(100, 119, m)}
+      ${m === 'normal' ? `<path d="M93 125 l2.500 6 l2.500 -6 M102 125 l2.500 6 l2.500 -6" fill="#fff" stroke-width="1.400"/>` : ''}`;
+  },
+  otter(m) {
+    const e = PETS.otter.eyes, b = '#A9805C', f = '#F3E3C9';
+    const tail = 'M136 170 q40 0 44 -38';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="21"/><path class="tail" d="${tail}" stroke="${b}" stroke-width="15"/>
+      <ellipse cx="100" cy="152" rx="40" ry="34" fill="${b}"/>
+      <ellipse cx="100" cy="160" rx="23" ry="21" fill="${f}" stroke="none"/>
+      <ellipse cx="80" cy="182" rx="14" ry="8" fill="${b}"/><ellipse cx="120" cy="182" rx="14" ry="8" fill="${b}"/>
+      <circle cx="62" cy="56" r="10" fill="${b}"/><circle cx="138" cy="56" r="10" fill="${b}"/>
+      <ellipse cx="100" cy="90" rx="52" ry="44" fill="${b}"/>
+      <path d="M54 98 Q100 76 146 98 Q142 130 100 132 Q58 130 54 98Z" fill="${f}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(60, 140, 108)}
+      <path d="M91 98 h18 q0 10 -9 12 q-9 -2 -9 -12z" fill="${C.line}" stroke="none"/>
+      <path d="M74 110 l-18 -3 M74 115 l-18 4 M126 110 l18 -3 M126 115 l18 4" stroke-width="1.600"/>
+      ${_mouth(100, 113, m)}`;
+  }
+});
+
+/* 书的封面：c 是封面颜色，em 是封面中间的小图案（用现成的图标缩小） */
+function bookIcon(c, em) {
+  return `<path d="M10 5 h26 q4 0 4 4 v30 q0 4 -4 4 h-26z" fill="${c}"/><path d="M10 5 v38" stroke-width="5"/><path d="M14 39 h24" stroke="${C.cream}" stroke-width="2"/>` +
+    `<circle cx="26" cy="21" r="11.500" fill="${C.cream}" stroke-width="1.600"/><g transform="translate(15.900 10.900) scale(.420)">${ICONS[em] || ''}</g>`;
+}

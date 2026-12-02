@@ -252,6 +252,53 @@ function localGoods(d) {
   return [0, 1, 2, 3, 4, 5].map(j => { const a = pool[(i + j) % pool.length].split(':'); return { kind: a[0], id: a[1] }; });
 }
 const souvPrice = k => { const s = SOUVS[k]; return 8 + Math.round(((s.hunger || 0) + (s.thirst || 0) + (s.happy || 0) + (s.energy || 0)) / 3); };   // 住在当地时，特产在小铺里卖多少
+/* 书。每只宠物都有一本自己最爱的书：领养的时候就定好了，每只都不一样（同一种宠物也不一样）。
+ * hint 是它会告诉你的线索（“我想看讲「星星」的书”），em 是封面上的小图案，c 是封面颜色 */
+const BOOKS = {
+  star:       { name: '星星的旅行',     hint: '星星',   em: 'star',       c: '#8FB7CC' },
+  forest:     { name: '森林里的秘密',   hint: '森林',   em: 'leaf',       c: '#9DBB7A' },
+  flyfish:    { name: '会飞的小鱼',     hint: '小鱼',   em: 'fish',       c: '#BFDDE3' },
+  moonpicnic: { name: '月亮上的野餐',   hint: '月亮',   em: 'moon',       c: '#B7A3CC' },
+  seed:       { name: '勇敢的小种子',   hint: '种子',   em: 'sunflower',  c: '#EBC66B' },
+  bakery:     { name: '彩虹面包店',     hint: '面包',   em: 'bread',      c: '#E08A70' },
+  dinoschool: { name: '恐龙去上学',     hint: '恐龙',   em: 'dinoegg',    c: '#C3D69B' },
+  sealamp:    { name: '海底的灯',       hint: '海底',   em: 'lantern',    c: '#6F9DB5' },
+  choo:       { name: '小火车呜呜呜',   hint: '火车',   em: 'train',      c: '#D9705F' },
+  kitchen:    { name: '魔法厨房',       hint: '厨房',   em: 'pot',        c: '#E6A15C' },
+  snowman:    { name: '雪人的毛线帽',   hint: '雪人',   em: 'knitcap',    c: '#BFDDE3' },
+  mushroom:   { name: '蘑菇屋的客人',   hint: '蘑菇',   em: 'mushroom',   c: '#EBB0A6' },
+  kite:       { name: '风筝飞呀飞',     hint: '风筝',   em: 'kite',       c: '#8FB7CC' },
+  night:      { name: '不想睡觉的夜晚', hint: '夜晚',   em: 'nightcap',   c: '#7C6BA6' },
+  castle:     { name: '画里的城堡',     hint: '城堡',   em: 'crown',      c: '#B7A3CC' },
+  explore:    { name: '小小探险家',     hint: '探险',   em: 'compass',    c: '#E9D3A0' },
+  musicbox:   { name: '音乐盒的歌',     hint: '音乐',   em: 'note',       c: '#EBB0A6' },
+  dragon:     { name: '爱打喷嚏的龙',   hint: '龙',     em: 'pepper',     c: '#D9705F' },
+  summer:     { name: '草莓味的夏天',   hint: '草莓',   em: 'strawberry', c: '#E08A70' },
+  robot:      { name: '机器人学种花',   hint: '机器人', em: 'gear',       c: '#9AA3AD' },
+  shadow:     { name: '捉迷藏的影子',   hint: '影子',   em: 'sunglasses', c: '#8E7DB8' },
+  walkmap:    { name: '会走路的地图',   hint: '地图',   em: 'mapic',      c: '#E9D3A0' },
+  pumpkin:    { name: '南瓜马车修理铺', hint: '南瓜',   em: 'pumpkin',    c: '#E6A15C' },
+  postoffice: { name: '萤火虫邮局',     hint: '邮局',   em: 'mail',       c: '#9DBB7A' },
+  hat:        { name: '帽子去哪儿了',   hint: '帽子',   em: 'cap',        c: '#C3D69B' },
+  lighthouse: { name: '小岛上的小船',   hint: '小船',   em: 'boat',       c: '#6F9DB5' },
+  goodnight:  { name: '晚安，小屋',     hint: '小屋',   em: 'house',      c: '#7C6BA6' },
+  umbrella:   { name: '雨伞下的朋友',   hint: '雨伞',   em: 'umbrella',   c: '#8FB7CC' },
+  sea:        { name: '山那边的大海',   hint: '大海',   em: 'shell',      c: '#BFDDE3' },
+  acornbank:  { name: '橡果银行',       hint: '橡果',   em: 'acorn',      c: '#C79F72' },
+  clock:      { name: '贪吃的小闹钟',   hint: '闹钟',   em: 'bell',       c: '#EBC66B' },
+  letter:     { name: '小火箭的信',     hint: '火箭',   em: 'rocket',     c: '#E08A70' },
+  teaparty:   { name: '太空里的茶会',   hint: '茶会',   em: 'tea',        c: '#9DBB7A' },
+  guest:      { name: '气球带来的客人', hint: '气球',   em: 'balloon',    c: '#EBB0A6' },
+  camera:     { name: '小相机的一天',   hint: '相机',   em: 'camera',     c: '#9AA3AD' },
+  birthday:   { name: '生日蛋糕不见了', hint: '蛋糕',   em: 'cake',       c: '#EBB0A6' },
+  tent:       { name: '帐篷里的悄悄话', hint: '帐篷',   em: 'tent',       c: '#C3D69B' },
+  appletree:  { name: '苹果树的四季',   hint: '苹果',   em: 'apple',      c: '#D9705F' },
+  balloon:    { name: '热气球看世界',   hint: '热气球', em: 'hotair',     c: '#E6A15C' },
+  heart:      { name: '装满爱心的口袋', hint: '爱心',   em: 'heart',      c: '#B7A3CC' }
+};
+const BOOK_PRICE = 30;
+for (const k in BOOKS) { BOOKS[k].ic = 'book_' + k; BOOKS[k].price = BOOK_PRICE; ICONS[BOOKS[k].ic] = bookIcon(BOOKS[k].c, BOOKS[k].em); }
+const MAX_PETS = 30;   // 家里最多住多少只宠物（比书的数量少，这样每只最爱的书都能不一样）
 const TASKS = [
   { id: 'feed',    name: '喂宠物吃 3 次饭',   need: 3, coin: 15, ic: 'apple' },
   { id: 'drink',   name: '给宠物喝 2 次水',   need: 2, coin: 10, ic: 'water' },
@@ -295,7 +342,11 @@ const STICKERS = [
   { id: 's30', ic: 'binoculars', name: '走到世界尽头', c: 'places', n: 55 },
   { id: 's31', ic: 'trophy',    name: '成长之星',     c: 'level', n: 20 },
   { id: 's32', ic: 'crown',     name: '满级王者',     c: 'level', n: 50 },
-  { id: 's33', ic: 'wand',      name: '地图全点亮',   c: 'places', n: 68 }
+  { id: 's33', ic: 'wand',      name: '地图全点亮',   c: 'places', n: 68 },
+  { id: 's34', ic: 'book',      name: '小书虫',       c: 'read', n: 10 },
+  { id: 's35', ic: 'heart',     name: '知心朋友',     c: 'favbook', n: 1 },
+  { id: 's36', ic: 'book',      name: '读懂每一只',   c: 'favbook', n: 5 },
+  { id: 's37', ic: 'house',     name: '热热闹闹大家庭', c: 'pals', n: 12 }
 ];
 
 /* ---------- 存档 ---------- */
@@ -303,7 +354,7 @@ let S = null;
 function newState(type, name) {
   const inv = { apple: 2, water: 2 }; inv[PETS[type].fav] = 3;
   return {
-    v: 2, pet: { type, name }, level: 1, exp: 0, coins: 60,
+    v: 2, pet: { type, name, book: pick(Object.keys(BOOKS)) }, level: 1, exp: 0, coins: 60, books: [],
     stats: { hunger: 62, thirst: 68, clean: 74, happy: 70, energy: 86 },
     inv, seeds: { carrot: 2, lettuce: 2, tulip: 1 }, owned: [], wear: null, gear: {},
     floor: 1, furn: furnDefault(), wallPick: null, dishes: {}, cookbook: {}, home: null, pals: [],
@@ -312,7 +363,7 @@ function newState(type, name) {
     trip: null, mail: [], cards: {}, cardLog: [], souv: {}, visitor: null, albumNew: false,
     daily: { day: 0, signed: false, prog: {}, claimed: {} }, streak: 0,
     sick: null, runaway: null, meds: {}, risk: { cold: 0, tummy: 0, throat: 0, fever: 0 }, sweet: 0, immune: 0, souvSeen: {},
-    counters: { feed: 0, water: 0, harvest: 0, game: 0, bath: 0, pet: 0, trip: 0, guest: 0, cure: 0, move: 0 },
+    counters: { feed: 0, water: 0, harvest: 0, game: 0, bath: 0, pet: 0, trip: 0, guest: 0, cure: 0, move: 0, read: 0 },
     gameLv: { math: 3, catch: 2, fly: 2, memory: 2, melody: 2, match: 2, chess: 1, gomoku: 2 },   // 小游戏等级：口算是年级，其余是 1 轻松 / 2 普通 / 3 挑战
     stickers: [], phrases: [], soundOn: true
   };
@@ -343,7 +394,7 @@ function loadState() {
     s.furn.put.forEach(p => { if ((FURNS[p.id].car || p.id === 'parkmat') && p.f !== 0) p.f = 0; });   // 旧存档：小车和停车位从一楼搬到负一楼的车库
     if (!DESTS[s.home]) s.home = null;
     // 旧存档里的小伙伴只记了种类和名字：补上它自己的状态和等级，从 1 级开始
-    s.pals = (Array.isArray(s.pals) ? s.pals : []).map(p => p && p.pet ? p : p && p.type ? newPal(p.type, p.name) : null).filter(p => p && PETS[p.pet.type] && p.pet.type !== s.pet.type);
+    s.pals = (Array.isArray(s.pals) ? s.pals : []).map(p => p && p.pet ? p : p && p.type ? newPal(p.type, p.name) : null).filter(p => p && PETS[p.pet.type]).slice(0, MAX_PETS - 1);
     s.pals.forEach(p => {
       const d0 = newPal(p.pet.type, p.pet.name);
       for (const k in d0) if (p[k] === undefined) p[k] = d0[k];
@@ -353,6 +404,11 @@ function loadState() {
       if (p.runaway && !ILLS[p.runaway.type]) p.runaway = null;
     });
     s.level = clamp(s.level || 1, 1, MAX_LEVEL);
+    s.books = (Array.isArray(s.books) ? s.books : []).filter(k => BOOKS[k]);
+    { // 每只宠物一本最爱的书，互相不重样；旧存档里没有的现在补上
+      const used = [];
+      [s.pet].concat(s.pals.map(p => p.pet)).forEach(p => { if (!BOOKS[p.book] || used.includes(p.book)) { p.book = pickBook(used); p.bookKnown = false; } used.push(p.book); });
+    }
     if (!s.meds) s.meds = {};
     return s;
   } catch (e) { return null; }
@@ -549,6 +605,7 @@ function autoSay() {
   if (S.plots.some(p => p && p.growth >= 100)) { say('花园里有东西成熟啦，去看看吧！'); return; }
   let pool = LINES.ok;
   if (S.pet.type === 'parrot') pool = pool.concat(LINES.parrot, S.phrases || []);
+  if (!S.pet.bookKnown && BOOKS[S.pet.book]) pool = pool.concat(['好想看一本讲「' + BOOKS[S.pet.book].hint + '」的书呀~']);
   say(pick(pool));
 }
 /* 在家时自己走走、看看书、喝喝茶 */
@@ -964,6 +1021,44 @@ function tickSick(dt) {
   if (S) renderAlert();
 }
 
+/* ---------- 看书 ----------
+ * 书买了就一直在书架上，哪只宠物都能看。每只宠物有一本自己最爱的书（pet.book），
+ * 一开始它只告诉你线索，读到那一本才知道（pet.bookKnown）。读最爱的书特别开心 */
+const usedBooks = () => [S.pet.book].concat(S.pals.map(b => b.pet.book));
+const pickBook = used => { const all = Object.keys(BOOKS), free = all.filter(k => !used.includes(k)); return pick(free.length ? free : all); };
+const favLine = p => !BOOKS[p.book] ? '' : p.bookKnown ? '最爱《' + BOOKS[p.book].name + '》' : '想看讲「' + BOOKS[p.book].hint + '」的书';
+function openBooks() {
+  if (bath || blocked()) return;
+  const p = S.pet, fav = BOOKS[p.book];
+  let h = `<h2>给 ${esc(p.name)} 读一本书</h2><p>${p.bookKnown ? esc(p.name) + ' 最喜欢《' + fav.name + '》' : esc(p.name) + ' 说：“我最想看讲「' + fav.hint + '」的书”'}</p>`;
+  if (!S.books.length) h += '<p class="empty">书架上还没有书。<br>去商店的“书”里挑几本吧</p><div class="row"><button class="btn small" data-go="shop">去商店</button></div>';
+  else h += '<div class="item-grid">' + S.books.map(k => itemBtn(`data-read="${k}"`, BOOKS[k].ic, BOOKS[k].name, p.bookKnown && p.book === k ? '最爱' : '', p.bookKnown && p.book === k)).join('') + '</div>' +
+    '<div class="row"><button class="btn small plain" data-go="shop">再买几本</button></div>';
+  const m = openModal(h);
+  m.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'), b = e.target.closest('[data-read]');
+    if (g) { closeModal(); shopTab = 'book'; switchScene('shop'); }
+    if (b) { closeModal(); readBook(b.dataset.read); }
+  });
+}
+function readBook(id) {
+  const bk = BOOKS[id]; if (!bk || bath || blocked()) return;
+  if (S.stats.energy < 8) { say('眼睛睁不开啦，睡一觉再看书吧…'); return; }
+  const fav = S.pet.book === id, first = fav && !S.pet.bookKnown;
+  S.stats.energy = clamp(S.stats.energy - 4, 0, 100); addStat('happy', fav ? 24 : 9); addExp(fav ? 8 : 3);
+  if (fav) S.pet.bookKnown = true;
+  S.counters.read = (S.counters.read || 0) + 1;
+  resetIdle();
+  const prop = $('#prop'); prop.innerHTML = icon(bk.ic); prop.classList.add('show');
+  setTempMood(fav ? 'joy' : 'happy', 2600); Sound.sfx[fav ? 'ok' : 'page']();
+  if (fav) { const pc = petCenter(); floatFx(icon('heart'), pc.x, pc.r.top); petAnim('trick-jump', 1200); }
+  say(first ? '哇！《' + bk.name + '》就是我最喜欢的书！'
+    : fav ? pick(['再读一遍《' + bk.name + '》也好开心~', '这本我能看一百遍！'])
+    : pick(['《' + bk.name + '》也挺好看的~', '嗯嗯，然后呢然后呢？', '这本不错，不过我更想看讲「' + BOOKS[S.pet.book].hint + '」的…']), 3400);
+  if (first) { confetti(); banner('找到 ' + S.pet.name + ' 最爱的书啦'); }
+  afterAction();
+}
+
 /* ---------- 装扮 ---------- */
 function openWardrobe() {
   if (blocked() || bath) return;
@@ -1278,7 +1373,7 @@ const miniBars = st => '<div class="mini-stats">' + ['hunger', 'thirst', 'clean'
 function petRow(b, i) {   // i < 0 表示现在正在照顾的这一只
   const note = i < 0 ? (S.runaway ? '在栗子家' : S.trip ? '旅行中' : S.sick ? ILLS[S.sick.type].short : S.sleeping ? '在睡觉' : '') : palNote(b);
   return `<div class="pet-row${i < 0 ? ' cur' : ''}"><div class="pr-pic">${petSVG(b.pet.type, i < 0 ? 'happy' : palMood(b), b.wear)}</div>` +
-    `<div class="pr-info"><b>${esc(b.pet.name)}</b> <span class="lv">Lv.${b.level}</span>${note ? ` <span class="pr-note">${note}</span>` : ''}${miniBars(b.stats)}</div>` +
+    `<div class="pr-info"><b>${esc(b.pet.name)}</b> <span class="lv">Lv.${b.level}</span>${note ? ` <span class="pr-note">${note}</span>` : ''}${miniBars(b.stats)}<small class="pr-book">${favLine(b.pet)}</small></div>` +
     (i < 0 ? '<button class="btn small gray" disabled>正在照顾</button>' : `<button class="btn small green" data-switch="${i}">照顾它</button>`) + '</div>';
 }
 /* 点左上角的头像：看看家里所有的宠物，换一只来照顾 */
@@ -1295,7 +1390,7 @@ function openPal(i) {
   const b = S.pals[i]; if (!b || decor || bath) return;
   Sound.sfx[PETS[b.pet.type].fly ? 'chirp' : 'pop']();
   const note = palNote(b);
-  const m = openModal(`<div class="hero">${petSVG(b.pet.type, palMood(b), b.wear)}</div><h2>${esc(b.pet.name)} <span class="lv">Lv.${b.level}</span></h2><p>${PETS[b.pet.type].name}${note ? ' · ' + note : ''}</p>${miniBars(b.stats)}
+  const m = openModal(`<div class="hero">${petSVG(b.pet.type, palMood(b), b.wear)}</div><h2>${esc(b.pet.name)} <span class="lv">Lv.${b.level}</span></h2><p>${PETS[b.pet.type].name}${note ? ' · ' + note : ''}</p>${miniBars(b.stats)}<p class="hint" style="margin:0 0 8px">${favLine(b.pet)}</p>
     <div class="row"><button class="btn green" id="pal-swap">换它来照顾</button><button class="btn plain" data-close>摸摸头就好</button></div>`);
   $('#pal-swap', m).onclick = () => { closeModal(); switchPet(i); };
 }
@@ -1315,17 +1410,22 @@ function switchPet(i) {
   else if (!gone() && !S.sleeping && !S.sick) { setTempMood('joy', 1400); say(pick(['换我啦！我是' + S.pet.name + '~', '轮到我啦，一起玩吧！']), 2800); }
   save();
 }
+/* 领养：同一种宠物也可以多养几只。新来的每一只都有一本和别人不一样的最爱的书 */
 function adoptPet(type) {
-  const have = t => S.pet.type === t || S.pals.some(b => b.pet.type === t);
-  if (!PETS[type] || have(type)) return;
+  if (!PETS[type]) return;
+  if (S.pals.length + 1 >= MAX_PETS) { Sound.sfx.bad(); toast('家里住满啦，最多养 ' + MAX_PETS + ' 只'); return; }
   if (S.coins < PET_PRICE) { Sound.sfx.bad(); toast('橡果不够啦，去游乐场玩游戏捡一些吧'); return; }
+  const names = [S.pet.name].concat(S.pals.map(b => b.pet.name));
+  let def = PETS[type].defName;
+  for (let n = 2; names.includes(def); n++) def = PETS[type].defName + n;   // 名字重了就先加个数字，可以自己改
   const m = openModal(`<div class="hero">${petSVG(type, 'happy')}</div><h2>领养${PETS[type].name}</h2><p>给新伙伴起个名字吧</p>
-    <input id="ad-name" class="text-input" maxlength="6" value="${PETS[type].defName}" autocomplete="off">
+    <input id="ad-name" class="text-input" maxlength="6" value="${def}" autocomplete="off">
     <div class="row"><button class="btn green" id="ad-ok">带它回家（${acorns(PET_PRICE)}）</button></div>`);
   $('#ad-ok', m).onclick = () => {
-    if (S.coins < PET_PRICE || have(type)) { closeModal(); return; }
-    const name = ($('#ad-name', m).value || '').trim().slice(0, 6) || PETS[type].defName;
-    S.coins -= PET_PRICE; S.pals.push(newPal(type, name));
+    if (S.coins < PET_PRICE || S.pals.length + 1 >= MAX_PETS) { closeModal(); return; }
+    const name = ($('#ad-name', m).value || '').trim().slice(0, 6) || def;
+    const b = newPal(type, name); b.pet.book = pickBook(usedBooks());
+    S.coins -= PET_PRICE; S.pals.push(b);
     closeModal(); Sound.sfx.level(); confetti(); banner('欢迎 ' + name + ' 来到家里');
     renderPals(true); updateHUD(); renderShop(); checkStickers(); save();
   };
@@ -1577,12 +1677,21 @@ function renderShop() {
   } else if (shopTab === 'car') {
     h = '<p class="shop-note">开车去旅行，路上更快，还能去只有开车才到得了的地方。有了车，搬家也不用花钱</p>';
     for (const k in FURNS) if (FURNS[k].car) h += furnCard(k, 'car');
+  } else if (shopTab === 'book') {
+    const all = [S.pet].concat(S.pals.map(b => b.pet));
+    h = `<p class="shop-note">书买回家就一直在书架上，哪只宠物都能看。每只宠物最爱的书都不一样，它会告诉你想看讲什么的</p><p class="shop-note">${esc(S.pet.name)}：${favLine(S.pet)}</p>`;
+    for (const k in BOOKS) {
+      const b = BOOKS[k], fan = all.find(p => p.bookKnown && p.book === k);
+      h += card(b.ic, '《' + b.name + '》', '讲「' + b.hint + '」的故事', fan ? esc(fan.name) + ' 最爱' : '', b.price, 'book', k, S.books.includes(k));
+    }
   } else if (shopTab === 'pet') {
-    h = '<p class="shop-note">家里可以养好几只宠物。每只都要单独照顾，各有各的等级；点“照顾它”或左上角的头像，可以换一只来照顾</p>';
+    const n = S.pals.length + 1, full = n >= MAX_PETS;
+    h = `<p class="shop-note">同一种宠物也可以多养几只。每只都要单独照顾，各有各的等级和最爱的书。家里现在有 ${n} 只，最多 ${MAX_PETS} 只</p>` +
+      '<p class="shop-note"><button class="btn small green" data-mypets="1">看看我的宠物</button></p>';
     for (const k in PETS) {
-      const p = PETS[k], pi = S.pals.findIndex(q => q.pet.type === k), pal = S.pals[pi], mine = S.pet.type === k;
-      h += `<div class="sitem"><div class="thumb pet-thumb">${petSVG(k, 'happy')}</div><b>${mine ? esc(S.pet.name) : pal ? esc(pal.pet.name) : p.name}</b><small>${mine || pal ? p.name : p.desc}</small><small>${mine ? 'Lv.' + S.level : pal ? 'Lv.' + pal.level : ''}</small>` +
-        (mine ? '<button class="btn small gray" disabled>正在照顾</button>' : pal ? `<button class="btn small green" data-buy="swap:${pi}">照顾它</button>` : `<button class="btn small" data-buy="pet:${k}">${acorns(PET_PRICE)}</button>`) + '</div>';
+      const p = PETS[k], have = (S.pet.type === k ? 1 : 0) + S.pals.filter(q => q.pet.type === k).length;
+      h += `<div class="sitem"><div class="thumb pet-thumb">${petSVG(k, 'happy')}</div><b>${p.name}</b><small>${p.desc}</small><small>${have ? '已经有 ' + have + ' 只' : ''}</small>` +
+        (full ? '<button class="btn small gray" disabled>住满了</button>' : `<button class="btn small" data-buy="pet:${k}">${acorns(PET_PRICE)}</button>`) + '</div>';
     }
   } else {
     for (const k in GEAR) { const g = GEAR[k]; h += card(g.ic, g.name, g.desc, g.once ? '用一次少一个 · 有 ' + (S.gear[k] || 0) + ' 个' : '可以一直用', g.price, 'gear', k, !g.once && !!S.gear[k]); }
@@ -1593,15 +1702,17 @@ function buy(kind, id, btn) {
   if (kind === 'pet') { adoptPet(id); return; }
   if (kind === 'swap') { switchPet(+id); return; }
   if (kind === 'souv' && !(S.home && DESTS[S.home].souv === id)) return;   // 特产只有住在当地才买得到
-  const item = kind === 'souv' ? Object.assign({ price: souvPrice(id) }, SOUVS[id]) : { food: FOODS, seed: SEEDS, wear: WEARS, gear: GEAR, med: MEDS, furn: FURNS, car: FURNS }[kind][id];
+  const item = kind === 'souv' ? Object.assign({ price: souvPrice(id) }, SOUVS[id]) : { food: FOODS, seed: SEEDS, wear: WEARS, gear: GEAR, med: MEDS, furn: FURNS, car: FURNS, book: BOOKS }[kind][id];
   if (!item) return;
   if ((kind === 'car' || kind === 'furn') && S.furn.own.includes(id)) return;
   if (kind === 'wear' && S.owned.includes(id)) return;
+  if (kind === 'book' && S.books.includes(id)) return;
   if (S.coins < item.price) { Sound.sfx.bad(); toast('橡果不够啦，去游乐场玩游戏捡一些吧'); return; }
   S.coins -= item.price;
   if (kind === 'food') S.inv[id] = (S.inv[id] || 0) + 1;
   else if (kind === 'souv') { S.souv[id] = (S.souv[id] || 0) + 1; S.souvSeen[id] = 1; }
   else if (kind === 'seed') S.seeds[id] = (S.seeds[id] || 0) + 1;
+  else if (kind === 'book') { S.books.push(id); toast('买到啦！回小屋点“看书”，读给 ' + S.pet.name + ' 听'); }
   else if (kind === 'med') { if (item.pack) { item.pack.forEach(k => { S.meds[k] = (S.meds[k] || 0) + 1; }); toast('买到啦！四种药各多了一份'); } else S.meds[id] = (S.meds[id] || 0) + 1; }
   else if (kind === 'furn') { S.furn.own.push(id); toast('买到啦！回小屋点“布置”，把' + item.name + '摆出来'); }
   else if (kind === 'car') { S.furn.own.push(id); parkCar(id); toast('买到啦！' + item.name + '停进负一楼的车库了，准备行囊的时候可以开上它'); }
@@ -1634,7 +1745,7 @@ function progress(key) {
   if (before < t.need && before + 1 >= t.need) setTimeout(() => toast('任务完成：' + t.name + '，去领奖励吧'), 900);
   updateDots();
 }
-function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
+function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'favbook' ? [S.pet].concat(S.pals.map(b => b.pet)).filter(p => p.bookKnown).length : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
 function checkStickers() {
   STICKERS.forEach(s => {
     if (!S.stickers.includes(s.id) && stickerValue(s) >= s.n) {
@@ -1667,7 +1778,7 @@ function openMenu() {
   const m = openModal(`<h2>设置</h2><p class="hint" style="margin:0 0 8px">这一轮已经玩了 ${Math.floor(PT.secs / 60)} 分钟，玩满 ${PLAY_LIMIT / 60} 分钟要休息 ${COOL_DOWN / 60} 分钟</p>
     <div class="row"><button class="btn small plain" id="m-rename">改名字</button><button class="btn small green" id="m-title">回到封面</button></div>
     <h3>给爸爸妈妈的话</h3>
-    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。</p>
+    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。同一种宠物也可以多养几只。商店的“书”里可以买书，每只宠物最爱的书都不一样。</p>
     <div class="row"><button class="btn small gray" id="m-reset">重新领养一只</button></div>`);
   $('#m-rename', m).onclick = () => {
     const m2 = openModal(`<h2>新名字</h2><input id="rn" class="text-input" maxlength="6" value="${esc(S.pet.name)}" autocomplete="off"><div class="row"><button class="btn" id="rn-ok">好啦</button></div>`);
@@ -2254,7 +2365,7 @@ function bindEvents() {
     const b = e.target.closest('[data-act]'); if (!b) return;
     Sound.sfx.click();
     if (decor && b.dataset.act !== 'decor') { toast('先点“摆好了”，再做别的事'); return; }
-    ({ cook: openCook, decor: toggleDecor, feed: openFeed, bath: startBath, sleep: toggleSleep, talent: () => (S.sick && !gone() ? openMeds() : talent()), dress: openWardrobe, travel: openPack })[b.dataset.act]();
+    ({ cook: openCook, decor: toggleDecor, feed: openFeed, bath: startBath, sleep: toggleSleep, talent: () => (S.sick && !gone() ? openMeds() : talent()), dress: openWardrobe, travel: openPack, read: openBooks })[b.dataset.act]();
   });
   $('#pet').addEventListener('pointerdown', patPet);
   $('#pet-garden').addEventListener('pointerdown', e => { if (!S.sleeping) { floatFx(icon('heart'), e.clientX, e.clientY - 20); Sound.sfx.pop(); } });
@@ -2291,6 +2402,7 @@ function bindEvents() {
     if (t) { Sound.sfx.click(); shopTab = t.dataset.tab; renderShop(); }
     if (b) { const a = b.dataset.buy.split(':'); buy(a[0], a[1], b); }
     if (e.target.closest('[data-shopmap]')) openMap();
+    if (e.target.closest('[data-mypets]')) openPets();
   });
   $('#scene-album').addEventListener('click', e => {
     const t = e.target.closest('.tab'), c = e.target.closest('.pc[data-card]');

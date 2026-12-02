@@ -190,7 +190,7 @@ i[data-ic] { font-style: normal; display: inline-flex; }
 /* 底部按钮 */
 #actions { display: flex; justify-content: center; gap: clamp(4px, 1.6vw, 14px); padding: 8px 6px 2px; background: var(--paper2); border-top: 2.5px solid var(--line); }
 #actions.hide { display: none; }
-.act { display: flex; flex-direction: column; align-items: center; font-size: 15px; font-weight: bold; width: clamp(50px, 14.5vw, 82px); padding: 4px 0 4px; border: 2px solid var(--line); border-radius: var(--r3); background: var(--paper); box-shadow: 1px 2px 0 rgba(107, 79, 58, .25); }
+.act { display: flex; flex-direction: column; align-items: center; font-size: 15px; font-weight: bold; width: clamp(50px, 9vw, 78px); padding: 4px 0 4px; border: 2px solid var(--line); border-radius: var(--r3); background: var(--paper); box-shadow: 1px 2px 0 rgba(107, 79, 58, .25); }
 .act svg.ic { width: clamp(26px, 6vw, 34px); height: clamp(26px, 6vw, 34px); vertical-align: 0; }
 .act em { font-style: normal; white-space: nowrap; }
 .act:active { transform: translate(1px, 2px); box-shadow: none; }
@@ -504,12 +504,13 @@ i[data-ic] { font-style: normal; display: inline-flex; }
 .sitem .thumb { height: 58px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
 .sitem .thumb svg { height: 100%; width: auto; max-width: 100%; overflow: visible; }
 .sitem .pet-thumb { height: 76px; }
-/* 八个按钮：宽屏一排，手机上排成两行 */
+/* 九个按钮：宽屏一排，手机上排成两行（每行五个） */
 #actions { flex-wrap: wrap; }
 @media (max-width: 660px) {
-  #actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 6px 6px 2px; }
+  #actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px 4px 2px; }
   .act { width: auto; flex-direction: row; justify-content: center; gap: 3px; padding: 3px 0; }
-  .act svg.ic { width: 24px; height: 24px; }
+  .act svg.ic { width: 20px; height: 20px; }
+  #actions .act { font-size: 13.5px; gap: 2px; }
   .floor-btn, .home-tag { top: 30%; }
   .floor-btn.down { top: calc(30% + 60px); }
 }
@@ -575,6 +576,7 @@ i[data-ic] { font-style: normal; display: inline-flex; }
 .ms i { display: block; height: 100%; }
 .ms[data-k=hunger] i { background: #E6A15C; } .ms[data-k=thirst] i { background: #8FB7CC; } .ms[data-k=clean] i { background: #B7A3CC; } .ms[data-k=happy] i { background: #E08A70; } .ms[data-k=energy] i { background: #EBC66B; }
 .pal-tag { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 12px; font-weight: bold; line-height: 1.5; background: var(--paper2); border: 1.5px solid var(--line); border-radius: var(--r1); padding: 0 7px; }
+.pr-book { display: block; font-size: 12.5px; opacity: .8; margin-top: 3px; }
 
 </style>
 </head>
@@ -693,6 +695,7 @@ i[data-ic] { font-style: normal; display: inline-flex; }
             <button class="tab" data-tab="med">药品</button>
             <button class="tab" data-tab="wear">装扮</button>
             <button class="tab" data-tab="furn">家具</button>
+            <button class="tab" data-tab="book">书</button>
             <button class="tab" data-tab="pet">宠物</button>
             <button class="tab" data-tab="car">小车</button>
             <button class="tab" data-tab="gear">旅行用品</button>
@@ -722,6 +725,7 @@ i[data-ic] { font-style: normal; display: inline-flex; }
       <button class="act" data-act="bath"><i data-ic="tub"></i><em>洗澡</em></button>
       <button class="act" data-act="sleep"><i data-ic="moon"></i><em>睡觉</em></button>
       <button class="act" data-act="talent"><i data-ic="note"></i><em>才艺</em></button>
+      <button class="act" data-act="read"><i data-ic="book"></i><em>看书</em></button>
       <button class="act" data-act="dress"><i data-ic="bow"></i><em>装扮</em></button>
       <button class="act" data-act="travel"><i data-ic="backpack"></i><em>旅行</em></button>
       <button class="act" data-act="decor"><i data-ic="sofa"></i><em>布置</em></button>
@@ -3409,6 +3413,123 @@ Object.assign(CARD_BG, {
   }
 });
 
+/* ==========================================================
+ *  第九批：小蜥蜴、变色龙等六只宠物，还有书的封面
+ * ========================================================== */
+Object.assign(PETS, {
+  lizard:    { name: '小蜥蜴', defName: '豆豆', desc: '晒着太阳打瞌睡',     fav: 'pea',      talent: '翻跟头', talentIcon: 'sparkle', trick: 'trick-flip', eyes: [76, 124, 76],  hat: [100, 48] },
+  chameleon: { name: '变色龙', defName: '七七', desc: '心情一变，颜色也变', fav: 'cherry',   talent: '转圈圈', talentIcon: 'sparkle', trick: 'trick-spin', eyes: [74, 126, 84],  hat: [100, 18] },
+  turtle:    { name: '小乌龟', defName: '慢慢', desc: '慢吞吞但从不放弃',   fav: 'cucumber', talent: '打滚',   talentIcon: 'sparkle', trick: 'trick-roll', eyes: [80, 120, 82],  hat: [100, 46] },
+  crocodile: { name: '小鳄鱼', defName: '牙牙', desc: '笑起来牙齿亮晶晶',   fav: 'dumpling', talent: '转圈圈', talentIcon: 'sparkle', trick: 'trick-spin', eyes: [76, 124, 64],  hat: [100, 42] },
+  bat:       { name: '小蝙蝠', defName: '夜夜', desc: '倒挂着也能睡觉',     fav: 'peach',    talent: '拍翅膀', talentIcon: 'sparkle', trick: 'flap',       eyes: [80, 120, 104], hat: [100, 80], fly: true },
+  otter:     { name: '小水獭', defName: '漂漂', desc: '爱抱着贝壳漂在水上', fav: 'sushi',    talent: '打滚',   talentIcon: 'sparkle', trick: 'trick-roll', eyes: [78, 122, 84],  hat: [100, 46] }
+});
+Object.assign(PET_DRAW, {
+  lizard(m) {
+    const e = PETS.lizard.eyes, g = '#B5D99C', d = '#8DBF76';
+    const tail = 'M136 168 q46 2 44 -40 q-2 -26 -24 -22';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="15"/><path class="tail" d="${tail}" stroke="${g}" stroke-width="9"/>
+      <ellipse cx="100" cy="152" rx="40" ry="33" fill="${g}"/>
+      <ellipse cx="100" cy="160" rx="23" ry="21" fill="${C.cream}" stroke="none"/>
+      <ellipse cx="59" cy="150" rx="9" ry="6.500" fill="${g}"/><ellipse cx="141" cy="150" rx="9" ry="6.500" fill="${g}"/>
+      <ellipse cx="78" cy="182" rx="15" ry="8" fill="${d}"/><ellipse cx="122" cy="182" rx="15" ry="8" fill="${d}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="19" fill="${g}"/><circle cx="${e[1]}" cy="${e[2]}" r="19" fill="${g}"/>
+      <path d="M100 56 Q150 56 158 92 Q160 126 100 130 Q40 126 42 92 Q50 56 100 56Z" fill="${g}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="16" fill="${g}" stroke="none"/><circle cx="${e[1]}" cy="${e[2]}" r="16" fill="${g}" stroke="none"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="11" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="11" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5.5)}${_eye(e[1], e[2], m, 5.5)}${_blush(56, 144, 102)}
+      <circle cx="100" cy="64" r="4" fill="${d}" stroke="none"/><circle cx="88" cy="70" r="3" fill="${d}" stroke="none"/><circle cx="112" cy="70" r="3" fill="${d}" stroke="none"/>
+      <path d="M94 101 v.100 M106 101 v.100" stroke-width="3"/>
+      ${_mouth(100, 106, m)}`;
+  },
+  chameleon(m) {
+    const e = PETS.chameleon.eyes;
+    const col = { joy: '#F3D36B', eat: '#F0B46A', sad: '#8FB7CC', sleep: '#B7A3CC', cold: '#A9CDD9', tummy: '#C9D49A', throat: '#D9C79A', fever: '#E8958A' }[m] || '#9DCB8A';   // 心情不一样，颜色就不一样
+    const tail = 'M136 166 q40 2 40 -32 q-2 -24 -22 -22 q-14 2 -12 16 q2 10 12 8', st = 'rgba(107,79,58,.2)';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="14"/><path class="tail" d="${tail}" stroke="${col}" stroke-width="8"/>
+      <ellipse cx="100" cy="152" rx="42" ry="34" fill="${col}"/>
+      <path d="M76 126 q-6 24 0 50 M124 126 q6 24 0 50" stroke="${st}" stroke-width="7"/>
+      <ellipse cx="100" cy="160" rx="22" ry="21" fill="${C.cream}" stroke="none"/>
+      <ellipse cx="80" cy="182" rx="14" ry="8" fill="${col}"/><ellipse cx="120" cy="182" rx="14" ry="8" fill="${col}"/>
+      <path d="M64 66 Q70 14 100 12 Q130 14 136 66Z" fill="${col}"/><path d="M100 14 V50 M84 24 L92 52 M116 24 L108 52" stroke="${st}" stroke-width="5"/>
+      <ellipse cx="100" cy="90" rx="52" ry="44" fill="${col}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="18" fill="${col}"/><circle cx="${e[1]}" cy="${e[2]}" r="18" fill="${col}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5)}${_eye(e[1], e[2], m, 5)}${_blush(52, 148, 110)}
+      <path d="M95 106 v.100 M105 106 v.100" stroke-width="2.600"/>
+      ${_mouth(100, 111, m)}`;
+  },
+  turtle(m) {
+    const e = PETS.turtle.eyes, g = '#A9CC8E', d = '#7FAE6E';
+    return `
+      <ellipse cx="100" cy="146" rx="57" ry="44" fill="#B98A5E"/>
+      <path d="M100 103 v86 M48 132 h104 M54 164 h92 M72 106 L60 132 M128 106 L140 132" stroke="#8C6B4A" stroke-width="2.400"/>
+      <ellipse cx="49" cy="152" rx="12" ry="8" fill="${g}"/><ellipse cx="151" cy="152" rx="12" ry="8" fill="${g}"/>
+      <ellipse cx="74" cy="183" rx="15" ry="8" fill="${g}"/><ellipse cx="126" cy="183" rx="15" ry="8" fill="${g}"/>
+      <ellipse cx="100" cy="156" rx="34" ry="28" fill="#F3E3A8"/><path d="M100 130 v52 M70 150 h60 M74 168 h52" stroke="#D9C27A" stroke-width="2"/>
+      <ellipse cx="100" cy="84" rx="44" ry="40" fill="${g}"/>
+      <circle cx="70" cy="66" r="4" fill="${d}" stroke="none"/><circle cx="132" cy="62" r="5" fill="${d}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(62, 138, 98)}
+      ${_mouth(100, 98, m)}`;
+  },
+  crocodile(m) {
+    const e = PETS.crocodile.eyes, g = '#8FBF7A', d = '#6FA060';
+    const grin = m === 'normal' || m === 'happy' || m === 'joy' || m === 'sleep';
+    return `
+      <path class="tail" d="M134 174 Q182 180 188 134 L177 141 L172 128 L162 139 L155 128 Q150 152 134 152Z" fill="${g}"/>
+      <ellipse cx="100" cy="152" rx="42" ry="34" fill="${g}"/>
+      <ellipse cx="100" cy="160" rx="24" ry="22" fill="${C.cream}" stroke="none"/>
+      <path d="M84 150 h32 M82 160 h36 M86 170 h28" stroke="#E0D2A8" stroke-width="2"/>
+      <ellipse cx="80" cy="182" rx="15" ry="8" fill="${d}"/><ellipse cx="120" cy="182" rx="15" ry="8" fill="${d}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="17" fill="${g}"/><circle cx="${e[1]}" cy="${e[2]}" r="17" fill="${g}"/>
+      <path d="M100 58 Q144 58 150 84 Q168 94 164 114 Q158 132 100 132 Q42 132 36 114 Q32 94 50 84 Q56 58 100 58Z" fill="${g}"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="14" fill="${g}" stroke="none"/><circle cx="${e[1]}" cy="${e[2]}" r="14" fill="${g}" stroke="none"/>
+      <circle cx="${e[0]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/><circle cx="${e[1]}" cy="${e[2]}" r="10" fill="#fff" stroke-width="1.800"/>
+      ${_eye(e[0], e[2], m, 5)}${_eye(e[1], e[2], m, 5)}${_blush(52, 148, 100)}
+      <path d="M88 96 v.100 M112 96 v.100" stroke-width="3.400"/>
+      ${grin ? `<path d="M56 113 l6 8 l6 -7 l6 8 l6 -7 M144 113 l-6 8 l-6 -7 l-6 8 l-6 -7" fill="#fff" stroke-width="1.600"/><path d="M46 112 Q100 126 154 112" stroke-width="2.600"/>` : _mouth(100, 110, m)}`;
+  },
+  bat(m) {
+    const e = PETS.bat.eyes, p = '#9484B0', d = '#75668F', f = '#EDE4F5';
+    return `
+      <g transform="rotate(6 56 120)"><path class="wing wl" d="M62 100 Q22 78 4 106 Q16 108 20 122 Q30 114 37 130 Q47 122 58 140Z" fill="${d}"/></g>
+      <g transform="rotate(-6 144 120)"><path class="wing wr" d="M138 100 Q178 78 196 106 Q184 108 180 122 Q170 114 163 130 Q153 122 142 140Z" fill="${d}"/></g>
+      <path d="M86 176 v8 m-6 0 h12 M114 176 v8 m-6 0 h12" stroke="${d}" stroke-width="4"/>
+      <path d="M66 82 L58 34 L94 66Z" fill="${p}"/><path d="M70 72 L66 48 L84 64Z" fill="${C.pink}" stroke="none"/>
+      <path d="M134 82 L142 34 L106 66Z" fill="${p}"/><path d="M130 72 L134 48 L116 64Z" fill="${C.pink}" stroke="none"/>
+      <ellipse cx="100" cy="128" rx="46" ry="50" fill="${p}"/>
+      <ellipse cx="100" cy="148" rx="26" ry="25" fill="${f}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(62, 138, 120)}
+      <ellipse cx="100" cy="114" rx="4.500" ry="3.500" fill="${C.line}" stroke="none"/>
+      ${_mouth(100, 119, m)}
+      ${m === 'normal' ? `<path d="M93 125 l2.500 6 l2.500 -6 M102 125 l2.500 6 l2.500 -6" fill="#fff" stroke-width="1.400"/>` : ''}`;
+  },
+  otter(m) {
+    const e = PETS.otter.eyes, b = '#A9805C', f = '#F3E3C9';
+    const tail = 'M136 170 q40 0 44 -38';
+    return `
+      <path class="tail" d="${tail}" stroke="${C.line}" stroke-width="21"/><path class="tail" d="${tail}" stroke="${b}" stroke-width="15"/>
+      <ellipse cx="100" cy="152" rx="40" ry="34" fill="${b}"/>
+      <ellipse cx="100" cy="160" rx="23" ry="21" fill="${f}" stroke="none"/>
+      <ellipse cx="80" cy="182" rx="14" ry="8" fill="${b}"/><ellipse cx="120" cy="182" rx="14" ry="8" fill="${b}"/>
+      <circle cx="62" cy="56" r="10" fill="${b}"/><circle cx="138" cy="56" r="10" fill="${b}"/>
+      <ellipse cx="100" cy="90" rx="52" ry="44" fill="${b}"/>
+      <path d="M54 98 Q100 76 146 98 Q142 130 100 132 Q58 130 54 98Z" fill="${f}" stroke="none"/>
+      ${_eye(e[0], e[2], m)}${_eye(e[1], e[2], m)}${_blush(60, 140, 108)}
+      <path d="M91 98 h18 q0 10 -9 12 q-9 -2 -9 -12z" fill="${C.line}" stroke="none"/>
+      <path d="M74 110 l-18 -3 M74 115 l-18 4 M126 110 l18 -3 M126 115 l18 4" stroke-width="1.600"/>
+      ${_mouth(100, 113, m)}`;
+  }
+});
+
+/* 书的封面：c 是封面颜色，em 是封面中间的小图案（用现成的图标缩小） */
+function bookIcon(c, em) {
+  return `<path d="M10 5 h26 q4 0 4 4 v30 q0 4 -4 4 h-26z" fill="${c}"/><path d="M10 5 v38" stroke-width="5"/><path d="M14 39 h24" stroke="${C.cream}" stroke-width="2"/>` +
+    `<circle cx="26" cy="21" r="11.500" fill="${C.cream}" stroke-width="1.600"/><g transform="translate(15.900 10.900) scale(.420)">${ICONS[em] || ''}</g>`;
+}
+
 </script>
 <script>
 'use strict';
@@ -3815,6 +3936,53 @@ function localGoods(d) {
   return [0, 1, 2, 3, 4, 5].map(j => { const a = pool[(i + j) % pool.length].split(':'); return { kind: a[0], id: a[1] }; });
 }
 const souvPrice = k => { const s = SOUVS[k]; return 8 + Math.round(((s.hunger || 0) + (s.thirst || 0) + (s.happy || 0) + (s.energy || 0)) / 3); };   // 住在当地时，特产在小铺里卖多少
+/* 书。每只宠物都有一本自己最爱的书：领养的时候就定好了，每只都不一样（同一种宠物也不一样）。
+ * hint 是它会告诉你的线索（“我想看讲「星星」的书”），em 是封面上的小图案，c 是封面颜色 */
+const BOOKS = {
+  star:       { name: '星星的旅行',     hint: '星星',   em: 'star',       c: '#8FB7CC' },
+  forest:     { name: '森林里的秘密',   hint: '森林',   em: 'leaf',       c: '#9DBB7A' },
+  flyfish:    { name: '会飞的小鱼',     hint: '小鱼',   em: 'fish',       c: '#BFDDE3' },
+  moonpicnic: { name: '月亮上的野餐',   hint: '月亮',   em: 'moon',       c: '#B7A3CC' },
+  seed:       { name: '勇敢的小种子',   hint: '种子',   em: 'sunflower',  c: '#EBC66B' },
+  bakery:     { name: '彩虹面包店',     hint: '面包',   em: 'bread',      c: '#E08A70' },
+  dinoschool: { name: '恐龙去上学',     hint: '恐龙',   em: 'dinoegg',    c: '#C3D69B' },
+  sealamp:    { name: '海底的灯',       hint: '海底',   em: 'lantern',    c: '#6F9DB5' },
+  choo:       { name: '小火车呜呜呜',   hint: '火车',   em: 'train',      c: '#D9705F' },
+  kitchen:    { name: '魔法厨房',       hint: '厨房',   em: 'pot',        c: '#E6A15C' },
+  snowman:    { name: '雪人的毛线帽',   hint: '雪人',   em: 'knitcap',    c: '#BFDDE3' },
+  mushroom:   { name: '蘑菇屋的客人',   hint: '蘑菇',   em: 'mushroom',   c: '#EBB0A6' },
+  kite:       { name: '风筝飞呀飞',     hint: '风筝',   em: 'kite',       c: '#8FB7CC' },
+  night:      { name: '不想睡觉的夜晚', hint: '夜晚',   em: 'nightcap',   c: '#7C6BA6' },
+  castle:     { name: '画里的城堡',     hint: '城堡',   em: 'crown',      c: '#B7A3CC' },
+  explore:    { name: '小小探险家',     hint: '探险',   em: 'compass',    c: '#E9D3A0' },
+  musicbox:   { name: '音乐盒的歌',     hint: '音乐',   em: 'note',       c: '#EBB0A6' },
+  dragon:     { name: '爱打喷嚏的龙',   hint: '龙',     em: 'pepper',     c: '#D9705F' },
+  summer:     { name: '草莓味的夏天',   hint: '草莓',   em: 'strawberry', c: '#E08A70' },
+  robot:      { name: '机器人学种花',   hint: '机器人', em: 'gear',       c: '#9AA3AD' },
+  shadow:     { name: '捉迷藏的影子',   hint: '影子',   em: 'sunglasses', c: '#8E7DB8' },
+  walkmap:    { name: '会走路的地图',   hint: '地图',   em: 'mapic',      c: '#E9D3A0' },
+  pumpkin:    { name: '南瓜马车修理铺', hint: '南瓜',   em: 'pumpkin',    c: '#E6A15C' },
+  postoffice: { name: '萤火虫邮局',     hint: '邮局',   em: 'mail',       c: '#9DBB7A' },
+  hat:        { name: '帽子去哪儿了',   hint: '帽子',   em: 'cap',        c: '#C3D69B' },
+  lighthouse: { name: '小岛上的小船',   hint: '小船',   em: 'boat',       c: '#6F9DB5' },
+  goodnight:  { name: '晚安，小屋',     hint: '小屋',   em: 'house',      c: '#7C6BA6' },
+  umbrella:   { name: '雨伞下的朋友',   hint: '雨伞',   em: 'umbrella',   c: '#8FB7CC' },
+  sea:        { name: '山那边的大海',   hint: '大海',   em: 'shell',      c: '#BFDDE3' },
+  acornbank:  { name: '橡果银行',       hint: '橡果',   em: 'acorn',      c: '#C79F72' },
+  clock:      { name: '贪吃的小闹钟',   hint: '闹钟',   em: 'bell',       c: '#EBC66B' },
+  letter:     { name: '小火箭的信',     hint: '火箭',   em: 'rocket',     c: '#E08A70' },
+  teaparty:   { name: '太空里的茶会',   hint: '茶会',   em: 'tea',        c: '#9DBB7A' },
+  guest:      { name: '气球带来的客人', hint: '气球',   em: 'balloon',    c: '#EBB0A6' },
+  camera:     { name: '小相机的一天',   hint: '相机',   em: 'camera',     c: '#9AA3AD' },
+  birthday:   { name: '生日蛋糕不见了', hint: '蛋糕',   em: 'cake',       c: '#EBB0A6' },
+  tent:       { name: '帐篷里的悄悄话', hint: '帐篷',   em: 'tent',       c: '#C3D69B' },
+  appletree:  { name: '苹果树的四季',   hint: '苹果',   em: 'apple',      c: '#D9705F' },
+  balloon:    { name: '热气球看世界',   hint: '热气球', em: 'hotair',     c: '#E6A15C' },
+  heart:      { name: '装满爱心的口袋', hint: '爱心',   em: 'heart',      c: '#B7A3CC' }
+};
+const BOOK_PRICE = 30;
+for (const k in BOOKS) { BOOKS[k].ic = 'book_' + k; BOOKS[k].price = BOOK_PRICE; ICONS[BOOKS[k].ic] = bookIcon(BOOKS[k].c, BOOKS[k].em); }
+const MAX_PETS = 30;   // 家里最多住多少只宠物（比书的数量少，这样每只最爱的书都能不一样）
 const TASKS = [
   { id: 'feed',    name: '喂宠物吃 3 次饭',   need: 3, coin: 15, ic: 'apple' },
   { id: 'drink',   name: '给宠物喝 2 次水',   need: 2, coin: 10, ic: 'water' },
@@ -3858,7 +4026,11 @@ const STICKERS = [
   { id: 's30', ic: 'binoculars', name: '走到世界尽头', c: 'places', n: 55 },
   { id: 's31', ic: 'trophy',    name: '成长之星',     c: 'level', n: 20 },
   { id: 's32', ic: 'crown',     name: '满级王者',     c: 'level', n: 50 },
-  { id: 's33', ic: 'wand',      name: '地图全点亮',   c: 'places', n: 68 }
+  { id: 's33', ic: 'wand',      name: '地图全点亮',   c: 'places', n: 68 },
+  { id: 's34', ic: 'book',      name: '小书虫',       c: 'read', n: 10 },
+  { id: 's35', ic: 'heart',     name: '知心朋友',     c: 'favbook', n: 1 },
+  { id: 's36', ic: 'book',      name: '读懂每一只',   c: 'favbook', n: 5 },
+  { id: 's37', ic: 'house',     name: '热热闹闹大家庭', c: 'pals', n: 12 }
 ];
 
 /* ---------- 存档 ---------- */
@@ -3866,7 +4038,7 @@ let S = null;
 function newState(type, name) {
   const inv = { apple: 2, water: 2 }; inv[PETS[type].fav] = 3;
   return {
-    v: 2, pet: { type, name }, level: 1, exp: 0, coins: 60,
+    v: 2, pet: { type, name, book: pick(Object.keys(BOOKS)) }, level: 1, exp: 0, coins: 60, books: [],
     stats: { hunger: 62, thirst: 68, clean: 74, happy: 70, energy: 86 },
     inv, seeds: { carrot: 2, lettuce: 2, tulip: 1 }, owned: [], wear: null, gear: {},
     floor: 1, furn: furnDefault(), wallPick: null, dishes: {}, cookbook: {}, home: null, pals: [],
@@ -3875,7 +4047,7 @@ function newState(type, name) {
     trip: null, mail: [], cards: {}, cardLog: [], souv: {}, visitor: null, albumNew: false,
     daily: { day: 0, signed: false, prog: {}, claimed: {} }, streak: 0,
     sick: null, runaway: null, meds: {}, risk: { cold: 0, tummy: 0, throat: 0, fever: 0 }, sweet: 0, immune: 0, souvSeen: {},
-    counters: { feed: 0, water: 0, harvest: 0, game: 0, bath: 0, pet: 0, trip: 0, guest: 0, cure: 0, move: 0 },
+    counters: { feed: 0, water: 0, harvest: 0, game: 0, bath: 0, pet: 0, trip: 0, guest: 0, cure: 0, move: 0, read: 0 },
     gameLv: { math: 3, catch: 2, fly: 2, memory: 2, melody: 2, match: 2, chess: 1, gomoku: 2 },   // 小游戏等级：口算是年级，其余是 1 轻松 / 2 普通 / 3 挑战
     stickers: [], phrases: [], soundOn: true
   };
@@ -3906,7 +4078,7 @@ function loadState() {
     s.furn.put.forEach(p => { if ((FURNS[p.id].car || p.id === 'parkmat') && p.f !== 0) p.f = 0; });   // 旧存档：小车和停车位从一楼搬到负一楼的车库
     if (!DESTS[s.home]) s.home = null;
     // 旧存档里的小伙伴只记了种类和名字：补上它自己的状态和等级，从 1 级开始
-    s.pals = (Array.isArray(s.pals) ? s.pals : []).map(p => p && p.pet ? p : p && p.type ? newPal(p.type, p.name) : null).filter(p => p && PETS[p.pet.type] && p.pet.type !== s.pet.type);
+    s.pals = (Array.isArray(s.pals) ? s.pals : []).map(p => p && p.pet ? p : p && p.type ? newPal(p.type, p.name) : null).filter(p => p && PETS[p.pet.type]).slice(0, MAX_PETS - 1);
     s.pals.forEach(p => {
       const d0 = newPal(p.pet.type, p.pet.name);
       for (const k in d0) if (p[k] === undefined) p[k] = d0[k];
@@ -3916,6 +4088,11 @@ function loadState() {
       if (p.runaway && !ILLS[p.runaway.type]) p.runaway = null;
     });
     s.level = clamp(s.level || 1, 1, MAX_LEVEL);
+    s.books = (Array.isArray(s.books) ? s.books : []).filter(k => BOOKS[k]);
+    { // 每只宠物一本最爱的书，互相不重样；旧存档里没有的现在补上
+      const used = [];
+      [s.pet].concat(s.pals.map(p => p.pet)).forEach(p => { if (!BOOKS[p.book] || used.includes(p.book)) { p.book = pickBook(used); p.bookKnown = false; } used.push(p.book); });
+    }
     if (!s.meds) s.meds = {};
     return s;
   } catch (e) { return null; }
@@ -4112,6 +4289,7 @@ function autoSay() {
   if (S.plots.some(p => p && p.growth >= 100)) { say('花园里有东西成熟啦，去看看吧！'); return; }
   let pool = LINES.ok;
   if (S.pet.type === 'parrot') pool = pool.concat(LINES.parrot, S.phrases || []);
+  if (!S.pet.bookKnown && BOOKS[S.pet.book]) pool = pool.concat(['好想看一本讲「' + BOOKS[S.pet.book].hint + '」的书呀~']);
   say(pick(pool));
 }
 /* 在家时自己走走、看看书、喝喝茶 */
@@ -4527,6 +4705,44 @@ function tickSick(dt) {
   if (S) renderAlert();
 }
 
+/* ---------- 看书 ----------
+ * 书买了就一直在书架上，哪只宠物都能看。每只宠物有一本自己最爱的书（pet.book），
+ * 一开始它只告诉你线索，读到那一本才知道（pet.bookKnown）。读最爱的书特别开心 */
+const usedBooks = () => [S.pet.book].concat(S.pals.map(b => b.pet.book));
+const pickBook = used => { const all = Object.keys(BOOKS), free = all.filter(k => !used.includes(k)); return pick(free.length ? free : all); };
+const favLine = p => !BOOKS[p.book] ? '' : p.bookKnown ? '最爱《' + BOOKS[p.book].name + '》' : '想看讲「' + BOOKS[p.book].hint + '」的书';
+function openBooks() {
+  if (bath || blocked()) return;
+  const p = S.pet, fav = BOOKS[p.book];
+  let h = `<h2>给 ${esc(p.name)} 读一本书</h2><p>${p.bookKnown ? esc(p.name) + ' 最喜欢《' + fav.name + '》' : esc(p.name) + ' 说：“我最想看讲「' + fav.hint + '」的书”'}</p>`;
+  if (!S.books.length) h += '<p class="empty">书架上还没有书。<br>去商店的“书”里挑几本吧</p><div class="row"><button class="btn small" data-go="shop">去商店</button></div>';
+  else h += '<div class="item-grid">' + S.books.map(k => itemBtn(`data-read="${k}"`, BOOKS[k].ic, BOOKS[k].name, p.bookKnown && p.book === k ? '最爱' : '', p.bookKnown && p.book === k)).join('') + '</div>' +
+    '<div class="row"><button class="btn small plain" data-go="shop">再买几本</button></div>';
+  const m = openModal(h);
+  m.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'), b = e.target.closest('[data-read]');
+    if (g) { closeModal(); shopTab = 'book'; switchScene('shop'); }
+    if (b) { closeModal(); readBook(b.dataset.read); }
+  });
+}
+function readBook(id) {
+  const bk = BOOKS[id]; if (!bk || bath || blocked()) return;
+  if (S.stats.energy < 8) { say('眼睛睁不开啦，睡一觉再看书吧…'); return; }
+  const fav = S.pet.book === id, first = fav && !S.pet.bookKnown;
+  S.stats.energy = clamp(S.stats.energy - 4, 0, 100); addStat('happy', fav ? 24 : 9); addExp(fav ? 8 : 3);
+  if (fav) S.pet.bookKnown = true;
+  S.counters.read = (S.counters.read || 0) + 1;
+  resetIdle();
+  const prop = $('#prop'); prop.innerHTML = icon(bk.ic); prop.classList.add('show');
+  setTempMood(fav ? 'joy' : 'happy', 2600); Sound.sfx[fav ? 'ok' : 'page']();
+  if (fav) { const pc = petCenter(); floatFx(icon('heart'), pc.x, pc.r.top); petAnim('trick-jump', 1200); }
+  say(first ? '哇！《' + bk.name + '》就是我最喜欢的书！'
+    : fav ? pick(['再读一遍《' + bk.name + '》也好开心~', '这本我能看一百遍！'])
+    : pick(['《' + bk.name + '》也挺好看的~', '嗯嗯，然后呢然后呢？', '这本不错，不过我更想看讲「' + BOOKS[S.pet.book].hint + '」的…']), 3400);
+  if (first) { confetti(); banner('找到 ' + S.pet.name + ' 最爱的书啦'); }
+  afterAction();
+}
+
 /* ---------- 装扮 ---------- */
 function openWardrobe() {
   if (blocked() || bath) return;
@@ -4841,7 +5057,7 @@ const miniBars = st => '<div class="mini-stats">' + ['hunger', 'thirst', 'clean'
 function petRow(b, i) {   // i < 0 表示现在正在照顾的这一只
   const note = i < 0 ? (S.runaway ? '在栗子家' : S.trip ? '旅行中' : S.sick ? ILLS[S.sick.type].short : S.sleeping ? '在睡觉' : '') : palNote(b);
   return `<div class="pet-row${i < 0 ? ' cur' : ''}"><div class="pr-pic">${petSVG(b.pet.type, i < 0 ? 'happy' : palMood(b), b.wear)}</div>` +
-    `<div class="pr-info"><b>${esc(b.pet.name)}</b> <span class="lv">Lv.${b.level}</span>${note ? ` <span class="pr-note">${note}</span>` : ''}${miniBars(b.stats)}</div>` +
+    `<div class="pr-info"><b>${esc(b.pet.name)}</b> <span class="lv">Lv.${b.level}</span>${note ? ` <span class="pr-note">${note}</span>` : ''}${miniBars(b.stats)}<small class="pr-book">${favLine(b.pet)}</small></div>` +
     (i < 0 ? '<button class="btn small gray" disabled>正在照顾</button>' : `<button class="btn small green" data-switch="${i}">照顾它</button>`) + '</div>';
 }
 /* 点左上角的头像：看看家里所有的宠物，换一只来照顾 */
@@ -4858,7 +5074,7 @@ function openPal(i) {
   const b = S.pals[i]; if (!b || decor || bath) return;
   Sound.sfx[PETS[b.pet.type].fly ? 'chirp' : 'pop']();
   const note = palNote(b);
-  const m = openModal(`<div class="hero">${petSVG(b.pet.type, palMood(b), b.wear)}</div><h2>${esc(b.pet.name)} <span class="lv">Lv.${b.level}</span></h2><p>${PETS[b.pet.type].name}${note ? ' · ' + note : ''}</p>${miniBars(b.stats)}
+  const m = openModal(`<div class="hero">${petSVG(b.pet.type, palMood(b), b.wear)}</div><h2>${esc(b.pet.name)} <span class="lv">Lv.${b.level}</span></h2><p>${PETS[b.pet.type].name}${note ? ' · ' + note : ''}</p>${miniBars(b.stats)}<p class="hint" style="margin:0 0 8px">${favLine(b.pet)}</p>
     <div class="row"><button class="btn green" id="pal-swap">换它来照顾</button><button class="btn plain" data-close>摸摸头就好</button></div>`);
   $('#pal-swap', m).onclick = () => { closeModal(); switchPet(i); };
 }
@@ -4878,17 +5094,22 @@ function switchPet(i) {
   else if (!gone() && !S.sleeping && !S.sick) { setTempMood('joy', 1400); say(pick(['换我啦！我是' + S.pet.name + '~', '轮到我啦，一起玩吧！']), 2800); }
   save();
 }
+/* 领养：同一种宠物也可以多养几只。新来的每一只都有一本和别人不一样的最爱的书 */
 function adoptPet(type) {
-  const have = t => S.pet.type === t || S.pals.some(b => b.pet.type === t);
-  if (!PETS[type] || have(type)) return;
+  if (!PETS[type]) return;
+  if (S.pals.length + 1 >= MAX_PETS) { Sound.sfx.bad(); toast('家里住满啦，最多养 ' + MAX_PETS + ' 只'); return; }
   if (S.coins < PET_PRICE) { Sound.sfx.bad(); toast('橡果不够啦，去游乐场玩游戏捡一些吧'); return; }
+  const names = [S.pet.name].concat(S.pals.map(b => b.pet.name));
+  let def = PETS[type].defName;
+  for (let n = 2; names.includes(def); n++) def = PETS[type].defName + n;   // 名字重了就先加个数字，可以自己改
   const m = openModal(`<div class="hero">${petSVG(type, 'happy')}</div><h2>领养${PETS[type].name}</h2><p>给新伙伴起个名字吧</p>
-    <input id="ad-name" class="text-input" maxlength="6" value="${PETS[type].defName}" autocomplete="off">
+    <input id="ad-name" class="text-input" maxlength="6" value="${def}" autocomplete="off">
     <div class="row"><button class="btn green" id="ad-ok">带它回家（${acorns(PET_PRICE)}）</button></div>`);
   $('#ad-ok', m).onclick = () => {
-    if (S.coins < PET_PRICE || have(type)) { closeModal(); return; }
-    const name = ($('#ad-name', m).value || '').trim().slice(0, 6) || PETS[type].defName;
-    S.coins -= PET_PRICE; S.pals.push(newPal(type, name));
+    if (S.coins < PET_PRICE || S.pals.length + 1 >= MAX_PETS) { closeModal(); return; }
+    const name = ($('#ad-name', m).value || '').trim().slice(0, 6) || def;
+    const b = newPal(type, name); b.pet.book = pickBook(usedBooks());
+    S.coins -= PET_PRICE; S.pals.push(b);
     closeModal(); Sound.sfx.level(); confetti(); banner('欢迎 ' + name + ' 来到家里');
     renderPals(true); updateHUD(); renderShop(); checkStickers(); save();
   };
@@ -5140,12 +5361,21 @@ function renderShop() {
   } else if (shopTab === 'car') {
     h = '<p class="shop-note">开车去旅行，路上更快，还能去只有开车才到得了的地方。有了车，搬家也不用花钱</p>';
     for (const k in FURNS) if (FURNS[k].car) h += furnCard(k, 'car');
+  } else if (shopTab === 'book') {
+    const all = [S.pet].concat(S.pals.map(b => b.pet));
+    h = `<p class="shop-note">书买回家就一直在书架上，哪只宠物都能看。每只宠物最爱的书都不一样，它会告诉你想看讲什么的</p><p class="shop-note">${esc(S.pet.name)}：${favLine(S.pet)}</p>`;
+    for (const k in BOOKS) {
+      const b = BOOKS[k], fan = all.find(p => p.bookKnown && p.book === k);
+      h += card(b.ic, '《' + b.name + '》', '讲「' + b.hint + '」的故事', fan ? esc(fan.name) + ' 最爱' : '', b.price, 'book', k, S.books.includes(k));
+    }
   } else if (shopTab === 'pet') {
-    h = '<p class="shop-note">家里可以养好几只宠物。每只都要单独照顾，各有各的等级；点“照顾它”或左上角的头像，可以换一只来照顾</p>';
+    const n = S.pals.length + 1, full = n >= MAX_PETS;
+    h = `<p class="shop-note">同一种宠物也可以多养几只。每只都要单独照顾，各有各的等级和最爱的书。家里现在有 ${n} 只，最多 ${MAX_PETS} 只</p>` +
+      '<p class="shop-note"><button class="btn small green" data-mypets="1">看看我的宠物</button></p>';
     for (const k in PETS) {
-      const p = PETS[k], pi = S.pals.findIndex(q => q.pet.type === k), pal = S.pals[pi], mine = S.pet.type === k;
-      h += `<div class="sitem"><div class="thumb pet-thumb">${petSVG(k, 'happy')}</div><b>${mine ? esc(S.pet.name) : pal ? esc(pal.pet.name) : p.name}</b><small>${mine || pal ? p.name : p.desc}</small><small>${mine ? 'Lv.' + S.level : pal ? 'Lv.' + pal.level : ''}</small>` +
-        (mine ? '<button class="btn small gray" disabled>正在照顾</button>' : pal ? `<button class="btn small green" data-buy="swap:${pi}">照顾它</button>` : `<button class="btn small" data-buy="pet:${k}">${acorns(PET_PRICE)}</button>`) + '</div>';
+      const p = PETS[k], have = (S.pet.type === k ? 1 : 0) + S.pals.filter(q => q.pet.type === k).length;
+      h += `<div class="sitem"><div class="thumb pet-thumb">${petSVG(k, 'happy')}</div><b>${p.name}</b><small>${p.desc}</small><small>${have ? '已经有 ' + have + ' 只' : ''}</small>` +
+        (full ? '<button class="btn small gray" disabled>住满了</button>' : `<button class="btn small" data-buy="pet:${k}">${acorns(PET_PRICE)}</button>`) + '</div>';
     }
   } else {
     for (const k in GEAR) { const g = GEAR[k]; h += card(g.ic, g.name, g.desc, g.once ? '用一次少一个 · 有 ' + (S.gear[k] || 0) + ' 个' : '可以一直用', g.price, 'gear', k, !g.once && !!S.gear[k]); }
@@ -5156,15 +5386,17 @@ function buy(kind, id, btn) {
   if (kind === 'pet') { adoptPet(id); return; }
   if (kind === 'swap') { switchPet(+id); return; }
   if (kind === 'souv' && !(S.home && DESTS[S.home].souv === id)) return;   // 特产只有住在当地才买得到
-  const item = kind === 'souv' ? Object.assign({ price: souvPrice(id) }, SOUVS[id]) : { food: FOODS, seed: SEEDS, wear: WEARS, gear: GEAR, med: MEDS, furn: FURNS, car: FURNS }[kind][id];
+  const item = kind === 'souv' ? Object.assign({ price: souvPrice(id) }, SOUVS[id]) : { food: FOODS, seed: SEEDS, wear: WEARS, gear: GEAR, med: MEDS, furn: FURNS, car: FURNS, book: BOOKS }[kind][id];
   if (!item) return;
   if ((kind === 'car' || kind === 'furn') && S.furn.own.includes(id)) return;
   if (kind === 'wear' && S.owned.includes(id)) return;
+  if (kind === 'book' && S.books.includes(id)) return;
   if (S.coins < item.price) { Sound.sfx.bad(); toast('橡果不够啦，去游乐场玩游戏捡一些吧'); return; }
   S.coins -= item.price;
   if (kind === 'food') S.inv[id] = (S.inv[id] || 0) + 1;
   else if (kind === 'souv') { S.souv[id] = (S.souv[id] || 0) + 1; S.souvSeen[id] = 1; }
   else if (kind === 'seed') S.seeds[id] = (S.seeds[id] || 0) + 1;
+  else if (kind === 'book') { S.books.push(id); toast('买到啦！回小屋点“看书”，读给 ' + S.pet.name + ' 听'); }
   else if (kind === 'med') { if (item.pack) { item.pack.forEach(k => { S.meds[k] = (S.meds[k] || 0) + 1; }); toast('买到啦！四种药各多了一份'); } else S.meds[id] = (S.meds[id] || 0) + 1; }
   else if (kind === 'furn') { S.furn.own.push(id); toast('买到啦！回小屋点“布置”，把' + item.name + '摆出来'); }
   else if (kind === 'car') { S.furn.own.push(id); parkCar(id); toast('买到啦！' + item.name + '停进负一楼的车库了，准备行囊的时候可以开上它'); }
@@ -5197,7 +5429,7 @@ function progress(key) {
   if (before < t.need && before + 1 >= t.need) setTimeout(() => toast('任务完成：' + t.name + '，去领奖励吧'), 900);
   updateDots();
 }
-function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
+function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'favbook' ? [S.pet].concat(S.pals.map(b => b.pet)).filter(p => p.bookKnown).length : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
 function checkStickers() {
   STICKERS.forEach(s => {
     if (!S.stickers.includes(s.id) && stickerValue(s) >= s.n) {
@@ -5230,7 +5462,7 @@ function openMenu() {
   const m = openModal(`<h2>设置</h2><p class="hint" style="margin:0 0 8px">这一轮已经玩了 ${Math.floor(PT.secs / 60)} 分钟，玩满 ${PLAY_LIMIT / 60} 分钟要休息 ${COOL_DOWN / 60} 分钟</p>
     <div class="row"><button class="btn small plain" id="m-rename">改名字</button><button class="btn small green" id="m-title">回到封面</button></div>
     <h3>给爸爸妈妈的话</h3>
-    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。</p>
+    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。同一种宠物也可以多养几只。商店的“书”里可以买书，每只宠物最爱的书都不一样。</p>
     <div class="row"><button class="btn small gray" id="m-reset">重新领养一只</button></div>`);
   $('#m-rename', m).onclick = () => {
     const m2 = openModal(`<h2>新名字</h2><input id="rn" class="text-input" maxlength="6" value="${esc(S.pet.name)}" autocomplete="off"><div class="row"><button class="btn" id="rn-ok">好啦</button></div>`);
@@ -5817,7 +6049,7 @@ function bindEvents() {
     const b = e.target.closest('[data-act]'); if (!b) return;
     Sound.sfx.click();
     if (decor && b.dataset.act !== 'decor') { toast('先点“摆好了”，再做别的事'); return; }
-    ({ cook: openCook, decor: toggleDecor, feed: openFeed, bath: startBath, sleep: toggleSleep, talent: () => (S.sick && !gone() ? openMeds() : talent()), dress: openWardrobe, travel: openPack })[b.dataset.act]();
+    ({ cook: openCook, decor: toggleDecor, feed: openFeed, bath: startBath, sleep: toggleSleep, talent: () => (S.sick && !gone() ? openMeds() : talent()), dress: openWardrobe, travel: openPack, read: openBooks })[b.dataset.act]();
   });
   $('#pet').addEventListener('pointerdown', patPet);
   $('#pet-garden').addEventListener('pointerdown', e => { if (!S.sleeping) { floatFx(icon('heart'), e.clientX, e.clientY - 20); Sound.sfx.pop(); } });
@@ -5854,6 +6086,7 @@ function bindEvents() {
     if (t) { Sound.sfx.click(); shopTab = t.dataset.tab; renderShop(); }
     if (b) { const a = b.dataset.buy.split(':'); buy(a[0], a[1], b); }
     if (e.target.closest('[data-shopmap]')) openMap();
+    if (e.target.closest('[data-mypets]')) openPets();
   });
   $('#scene-album').addEventListener('click', e => {
     const t = e.target.closest('.tab'), c = e.target.closest('.pc[data-card]');
