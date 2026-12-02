@@ -578,6 +578,25 @@ i[data-ic] { font-style: normal; display: inline-flex; }
 .pal-tag { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 12px; font-weight: bold; line-height: 1.5; background: var(--paper2); border: 1.5px solid var(--line); border-radius: var(--r1); padding: 0 7px; }
 .pr-book { display: block; font-size: 12.5px; opacity: .8; margin-top: 3px; }
 
+/* ---------- 宠物身份证和坐飞机 ---------- */
+.idcard { max-width: 390px; margin: 4px auto 12px; background: #FBF5E3; border: 2.5px solid var(--line); border-radius: 14px; box-shadow: 3px 5px 0 rgba(107, 79, 58, .25); transform: rotate(-1.2deg); overflow: hidden; text-align: left; }
+.idc-head { background: var(--green); border-bottom: 2.5px solid var(--line); padding: 4px 12px; font-weight: bold; text-align: center; letter-spacing: .08em; }
+.idc-body { display: flex; gap: 10px; padding: 10px 12px 6px; align-items: center; }
+.idc-photo { width: 96px; flex: none; background: #BFDDE3; border: 2px solid var(--line); border-radius: 10px; padding: 4px; }
+.idc-photo svg { width: 100%; display: block; overflow: visible; }
+.idc-info { flex: 1; min-width: 0; font-size: 14.5px; }
+.idc-info p { margin: 0; line-height: 1.6; border-bottom: 1.5px dashed rgba(107, 79, 58, .3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-info span { display: inline-block; width: 4.8em; opacity: .7; font-size: 13px; }
+.idc-foot { display: flex; align-items: center; justify-content: space-between; padding: 4px 14px 10px; font-size: 14px; letter-spacing: .06em; }
+.idc-stamp { font-style: normal; font-weight: bold; font-size: 13px; color: #C9705F; border: 2.5px solid #C9705F; border-radius: 50%; padding: 7px 8px; transform: rotate(-14deg); opacity: .85; }
+.idc-btn { flex: none; width: 38px; height: 38px; padding: 4px; background: var(--paper2); border: 2px solid var(--line); border-radius: var(--r3); opacity: .5; }
+.idc-btn.has { opacity: 1; background: #FBEFC4; }
+.idc-btn svg.ic { width: 100%; height: 100%; display: block; }
+.fly-list { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 190px; overflow: auto; margin-top: 8px; padding: 6px; border: 2px dashed rgba(107, 79, 58, .4); border-radius: var(--r3); }
+.fly-list.on { display: flex; }
+.fly-list .chip i { font-style: normal; font-size: 11.5px; opacity: .7; margin-left: 4px; }
+.fly-list .chip.on { background: var(--yellow); }
+
 </style>
 </head>
 <body>
@@ -3530,6 +3549,12 @@ function bookIcon(c, em) {
     `<circle cx="26" cy="21" r="11.500" fill="${C.cream}" stroke-width="1.600"/><g transform="translate(15.900 10.900) scale(.420)">${ICONS[em] || ''}</g>`;
 }
 
+/* ---------- 第十批图标：身份证和飞机 ---------- */
+Object.assign(ICONS, {
+  idcard: `<rect x="3" y="9" width="42" height="30" rx="5" fill="${C.cream}"/><rect x="8" y="15" width="13" height="15" rx="3" fill="${C.sky}" stroke-width="1.600"/><circle cx="14.500" cy="20.500" r="3" fill="${C.yellow}" stroke-width="1.200"/><path d="M11 30 q3.500 -6 7 0" stroke-width="1.200"/><path d="M26 17 h14 M26 23 h14 M26 29 h9" stroke-width="2"/><path d="M8 34.500 h32" stroke="${C.coral}" stroke-width="2"/>`,
+  plane: `<path d="M22 19 L18 9 H24 L31 19Z" fill="${C.coral}" stroke-width="1.800"/><path d="M7 21 L3 9 H10 L17 20Z" fill="${C.coral}"/><path d="M4 26 Q4 20 12 19 H34 Q44 19 45 25 Q44 31 34 31 H12 Q4 31 4 26Z" fill="${C.white}"/><path d="M37 21 q6 0 7 4 h-7z" fill="${C.sky}" stroke-width="1.400"/>` + _dots([[18, 24], [24, 24], [30, 24]], 1.800, C.blue) + `<path d="M20 27 L13 42 H21 L32 27Z" fill="${C.coral}"/>`
+});
+
 </script>
 <script>
 'use strict';
@@ -4030,7 +4055,10 @@ const STICKERS = [
   { id: 's34', ic: 'book',      name: '小书虫',       c: 'read', n: 10 },
   { id: 's35', ic: 'heart',     name: '知心朋友',     c: 'favbook', n: 1 },
   { id: 's36', ic: 'book',      name: '读懂每一只',   c: 'favbook', n: 5 },
-  { id: 's37', ic: 'house',     name: '热热闹闹大家庭', c: 'pals', n: 12 }
+  { id: 's37', ic: 'house',     name: '热热闹闹大家庭', c: 'pals', n: 12 },
+  { id: 's38', ic: 'idcard',    name: '有证啦',       c: 'idcards', n: 1 },
+  { id: 's39', ic: 'plane',     name: '第一次坐飞机', c: 'fly', n: 1 },
+  { id: 's40', ic: 'plane',     name: '空中飞人',     c: 'fly', n: 10 }
 ];
 
 /* ---------- 存档 ---------- */
@@ -4705,6 +4733,38 @@ function tickSick(dt) {
   if (S) renderAlert();
 }
 
+/* ---------- 宠物身份证和坐飞机 ----------
+ * 身份证每只宠物单独办（记在 pet.idcard 上，跟着这只宠物走）。办了证才能坐飞机：
+ * 坐飞机每趟要买机票，但想去哪儿可以自己挑，路上也最快 */
+const ID_PRICE = 800, PLANE_FEE = 300, PLANE_SPEED = 12;
+const petOf = i => i < 0 ? S : S.pals[i];   // -1 是现在正在照顾的这一只
+function idCardHTML(b) {
+  const p = b.pet, k = PETS[p.type];
+  return `<div class="idcard"><div class="idc-head">萌宠小花园 · 宠物身份证</div><div class="idc-body"><div class="idc-photo">${petSVG(p.type, 'happy', b.wear)}</div>` +
+    `<div class="idc-info"><p><span>姓名</span><b>${esc(p.name)}</b></p><p><span>品种</span>${k.name}</p><p><span>等级</span>Lv.${b.level} ${levelTitle(b.level)}</p>` +
+    `<p><span>最爱吃</span>${FOODS[k.fav].name}</p><p><span>最爱的书</span>${p.bookKnown ? '《' + BOOKS[p.book].name + '》' : '还在找'}</p><p><span>办证日期</span>${p.idcard.day}</p></div></div>` +
+    `<div class="idc-foot"><span>证号 ${p.idcard.no}</span><i class="idc-stamp">可以登机</i></div></div>`;
+}
+function openIdCard(i) {
+  const b = petOf(i); if (!b || bath) return;
+  Sound.sfx.page();
+  const p = b.pet;
+  const m = openModal(p.idcard
+    ? `<h2>${esc(p.name)} 的身份证</h2>${idCardHTML(b)}<p class="hint">有了身份证，准备行囊的时候就可以选“坐飞机”</p><div class="row"><button class="btn" data-close>收好</button></div>`
+    : `<div class="hero">${petSVG(p.type, 'normal', b.wear)}</div><h2>${esc(p.name)} 还没有身份证</h2><p>办了身份证，才能坐飞机去旅行。<br>每只宠物都要单独办一张。</p>
+       <div class="row"><button class="btn green" id="idc-go">办身份证（${acorns(ID_PRICE)}）</button><button class="btn plain" data-close>以后再说</button></div>`);
+  const go = $('#idc-go', m);
+  if (go) go.onclick = () => {
+    if (S.coins < ID_PRICE) { Sound.sfx.bad(); toast('橡果不够，办身份证要 ' + ID_PRICE + ' 颗'); return; }
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    S.coins -= ID_PRICE;
+    p.idcard = { no: 'MC ' + rand(100, 999) + ' ' + rand(100, 999), day: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) };
+    Sound.sfx.level(); confetti(); banner(p.name + ' 有身份证啦');
+    updateHUD(); checkStickers(); save();
+    openIdCard(i);
+  };
+}
+
 /* ---------- 看书 ----------
  * 书买了就一直在书架上，哪只宠物都能看。每只宠物有一本自己最爱的书（pet.book），
  * 一开始它只告诉你线索，读到那一本才知道（pet.bookKnown）。读最爱的书特别开心 */
@@ -4786,7 +4846,7 @@ function openPack() {
   }
   const tools = Object.keys(GEAR).filter(k => !GEAR[k].once && S.gear[k]);
   const drinks = myDrinks();
-  const sel = { food: null, drink: null, tool: null, bell: false, car: null };
+  const sel = { food: null, drink: null, tool: null, bell: false, car: null, fly: false, flyTo: null };
   let html = `<h2>准备行囊</h2><p>带上便当，${esc(S.pet.name)} 会自己去远方走走，<br>路上还会寄明信片回来。</p><h3>便当（选一样）</h3><div class="item-grid">` +
     foods.map(k => itemBtn(`data-pf="${k}"`, FOODS[k].ic, FOODS[k].name, '×' + S.inv[k] + (fav === k ? ' 最爱' : ''))).join('') +
     myMeals().map(k => itemBtn(`data-pf="dish:${k}"`, DISHES[k].ic, DISHES[k].name, '×' + S.dishes[k] + ' 亲手做')).join('') + '</div>' +
@@ -4800,18 +4860,32 @@ function openPack() {
     sel.car = cars.slice().sort((a, b) => FURNS[b].car - FURNS[a].car)[0];
     html += '<h3>开车去（路上更快，点一下可以不开）</h3><div class="item-grid">' + cars.map(k => itemBtn(`data-pc="${k}"`, FURNS[k].ic, FURNS[k].name, FURNS[k].tip, k === sel.car)).join('') + '</div>';
   }
+  html += `<h3>坐飞机去（${PLANE_FEE} 橡果一趟，想去哪儿自己挑，路上最快）</h3>`;
+  if (!S.pet.idcard) html += `<p class="hint" style="margin-top:0">${esc(S.pet.name)} 还没有身份证，办了才能坐飞机。</p><div class="row" style="margin-top:0"><button class="btn small plain" id="pk-id">去办身份证</button></div>`;
+  else html += '<div class="item-grid">' + itemBtn('data-pp="1"', 'plane', '坐飞机', PLANE_FEE + ' 橡果') + '</div><div class="fly-list" id="fly-list">' +
+    Object.keys(DESTS).filter(d => d !== S.home).map(d => `<button class="chip" data-fly="${d}">${DESTS[d].name}${beenTo(d) ? '' : '<i>没去过</i>'}</button>`).join('') + '</div>';
   html += '<div class="row"><button class="btn big green" id="go-trip">出发</button></div>';
   const m = openModal(html);
   m.addEventListener('click', e => {
     const f = e.target.closest('[data-pf]'), t = e.target.closest('[data-pt]'), b = e.target.closest('[data-pb]'), d = e.target.closest('[data-pd]');
     const c = e.target.closest('[data-pc]');
-    if (c) { sel.car = sel.car === c.dataset.pc ? null : c.dataset.pc; $$('[data-pc]', m).forEach(x => x.classList.toggle('sel', x.dataset.pc === sel.car)); Sound.sfx.pop(); }
+    const pp = e.target.closest('[data-pp]'), fl = e.target.closest('[data-fly]');
+    const planeOff = () => { sel.fly = false; sel.flyTo = null; const q = $('[data-pp]', m), l = $('#fly-list', m); if (q) q.classList.remove('sel'); if (l) l.classList.remove('on'); $$('[data-fly]', m).forEach(x => x.classList.remove('on')); };
+    if (e.target.closest('#pk-id')) { closeModal(); openIdCard(-1); return; }
+    if (pp) {   // 坐飞机和开车只能选一样
+      if (sel.fly) planeOff(); else { sel.fly = true; sel.car = null; pp.classList.add('sel'); $('#fly-list', m).classList.add('on'); $$('[data-pc]', m).forEach(x => x.classList.remove('sel')); }
+      Sound.sfx.pop();
+    }
+    if (fl) { sel.flyTo = fl.dataset.fly; $$('[data-fly]', m).forEach(x => x.classList.toggle('on', x === fl)); Sound.sfx.pop(); }
+    if (c) { sel.car = sel.car === c.dataset.pc ? null : c.dataset.pc; if (sel.car) planeOff(); $$('[data-pc]', m).forEach(x => x.classList.toggle('sel', x.dataset.pc === sel.car)); Sound.sfx.pop(); }
     if (d) { sel.drink = sel.drink === d.dataset.pd ? null : d.dataset.pd; $$('[data-pd]', m).forEach(x => x.classList.toggle('sel', x.dataset.pd === sel.drink)); Sound.sfx.pop(); }
     if (f) { sel.food = f.dataset.pf; $$('[data-pf]', m).forEach(x => x.classList.toggle('sel', x === f)); Sound.sfx.pop(); }
     if (t) { sel.tool = sel.tool === t.dataset.pt ? null : t.dataset.pt; $$('[data-pt]', m).forEach(x => x.classList.toggle('sel', x.dataset.pt === sel.tool)); Sound.sfx.pop(); }
     if (b) { sel.bell = !sel.bell; b.classList.toggle('sel', sel.bell); Sound.sfx.pop(); }
     if (e.target.closest('#go-trip')) {
       if (!sel.food) { toast('先选一样便当吧'); return; }
+      if (sel.fly && !sel.flyTo) { toast('先挑一个想飞去的地方吧'); return; }
+      if (sel.fly && S.coins < PLANE_FEE) { Sound.sfx.bad(); toast('橡果不够买机票，一趟要 ' + PLANE_FEE + ' 颗'); return; }
       closeModal(); startTrip(sel);
     }
   });
@@ -4824,21 +4898,23 @@ function startTrip(sel) {
   const isFav = !!dishBento || PETS[S.pet.type].fav === sel.food;   // 亲手做的菜和最爱的食物一样好：一定带回特产
   const live = d => d !== S.home;   // 不会去自己住的地方旅行
   const to = sel.tool && GEAR[sel.tool].to && GEAR[sel.tool].to.filter(live);   // 带了能去远方的用品，四次里有三次会去那里
-  const car = sel.car && FURNS[sel.car] && FURNS[sel.car].car ? sel.car : null, v = car ? FURNS[car].car : 1;
+  const plane = sel.fly && sel.flyTo && DESTS[sel.flyTo] && S.pet.idcard && S.coins >= PLANE_FEE ? sel.flyTo : null;   // 坐飞机：有身份证、买得起机票，目的地自己挑
+  if (plane) { S.coins -= PLANE_FEE; S.counters.fly = (S.counters.fly || 0) + 1; updateHUD(); }
+  const car = !plane && sel.car && FURNS[sel.car] && FURNS[sel.car].car ? sel.car : null, v = plane ? PLANE_SPEED : car ? FURNS[car].car : 1;
   const carTo = CAR_DESTS.filter(live);
-  const dest = to && to.length && Math.random() < .75 ? pick(to) : car && carTo.length && Math.random() < .45 ? pick(carTo) : pick(BASE_DESTS.filter(live));
+  const dest = plane || (to && to.length && Math.random() < .75 ? pick(to) : car && carTo.length && Math.random() < .45 ? pick(carTo) : pick(BASE_DESTS.filter(live)));
   const rareP = .15 + (sel.bell ? .3 : 0) + (isFav ? .1 : 0) + (sel.food === 'cake' ? .1 : 0);
   const rare = Math.random() < rareP;
   S.trip = {
-    dest, start: Date.now(), dur: Math.round(DESTS[dest].time * (.16 + .84 / v)), a: .42 / (.16 * v + .84), car,
+    dest, start: Date.now(), dur: Math.round(DESTS[dest].time * (.16 + .84 / v)), a: .42 / (.16 * v + .84), car, plane: !!plane,
     card: dest + (rare ? ':b' : ':a'),
     extra: Math.random() < (rare ? .5 : .2) + (sel.tool === 'camera' ? .4 : 0) ? dest + (rare ? ':a' : ':b') : null,
     souv: isFav || Math.random() < .7 ? DESTS[dest].souv : null,
     coins: rand(8, 20), mailed: false, drink: !!sel.drink
   };
   progress('trip'); resetIdle();
-  Sound.sfx.trip(); setTempMood('joy', 1500); say(car ? '坐稳啦，开车出发！等我的明信片哦~' : '我出发啦！等我的明信片哦~', 1800);
-  setTimeout(() => { if (S && S.trip) { renderAway(); renderFurn(); updateActions(); toast(S.pet.name + (S.trip.car ? ' 开着' + FURNS[S.trip.car].name + '出门了' : ' 背着小包出门了')); } }, 1700);
+  Sound.sfx.trip(); setTempMood('joy', 1500); say(plane ? '登机啦！飞机要起飞咯~' : car ? '坐稳啦，开车出发！等我的明信片哦~' : '我出发啦！等我的明信片哦~', 1800);
+  setTimeout(() => { if (S && S.trip) { renderAway(); renderFurn(); updateActions(); toast(S.pet.name + (S.trip.plane ? ' 坐飞机出门了' : S.trip.car ? ' 开着' + FURNS[S.trip.car].name + '出门了' : ' 背着小包出门了')); } }, 1700);
   save();
 }
 function renderAway() {
@@ -4848,7 +4924,7 @@ function renderAway() {
   const note = $('#away-note');
   note.classList.toggle('on', away);
   if (S.runaway) note.innerHTML = `<b>我去栗子家住几天…</b><small>生病了一直没吃到药，有点难过</small><div class="sign">—— ${esc(S.pet.name)}</div><div class="row"><button class="btn small" data-fetch="1">去接它回家</button></div>`;
-  else if (away) note.innerHTML = `<b>我${S.trip.car && FURNS[S.trip.car] ? '开着' + FURNS[S.trip.car].name : ''}去旅行啦</b><small id="away-left">${leftText()}</small><div class="sign">—— ${esc(S.pet.name)}</div><div class="row"><button class="btn small" data-map="1">看看它在哪</button></div>`;
+  else if (away) note.innerHTML = `<b>我${S.trip.plane ? '坐着飞机' : S.trip.car && FURNS[S.trip.car] ? '开着' + FURNS[S.trip.car].name : ''}去旅行啦</b><small id="away-left">${leftText()}</small><div class="sign">—— ${esc(S.pet.name)}</div><div class="row"><button class="btn small" data-map="1">看看它在哪</button></div>`;
 }
 function addCard(id) {
   const isNew = !S.cards[id];
@@ -4940,8 +5016,8 @@ function updateMap(center) {
   if (S.runaway) { pos = MAP_FRIEND; text = S.pet.name + ' 在栗子家，等你去接它'; }
   else if (S.trip && MAP_AT[S.trip.dest]) {
     const t = S.trip, st = tripStage(), r = mapRoute(MAP_AT[t.dest], homePos()), name = DESTS[t.dest].name;
-    pos = r.at(st.u); d = r.d; car = t.car && FURNS[t.car] ? FURNS[t.car] : null;
-    text = st.at === 'go' ? `${S.pet.name} ${car ? '开着' + car.name : '背着小包'}，正在去「${name}」的路上`
+    pos = r.at(st.u); d = r.d; car = t.plane ? { name: '飞机', ic: 'plane' } : t.car && FURNS[t.car] ? FURNS[t.car] : null;
+    text = st.at === 'go' ? `${S.pet.name} ${t.plane ? '坐着飞机' : car ? '开着' + car.name : '背着小包'}，正在去「${name}」的路上`
       : st.at === 'stay' ? `${S.pet.name} 正在「${name}」玩` : `${S.pet.name} 正在回家的路上，${leftText()}`;
   }
   const wear = gone() ? travelWear() : S.wear, sig = S.pet.type + '|' + (wear || '') + '|' + (car ? car.ic : '');
@@ -5058,6 +5134,7 @@ function petRow(b, i) {   // i < 0 表示现在正在照顾的这一只
   const note = i < 0 ? (S.runaway ? '在栗子家' : S.trip ? '旅行中' : S.sick ? ILLS[S.sick.type].short : S.sleeping ? '在睡觉' : '') : palNote(b);
   return `<div class="pet-row${i < 0 ? ' cur' : ''}"><div class="pr-pic">${petSVG(b.pet.type, i < 0 ? 'happy' : palMood(b), b.wear)}</div>` +
     `<div class="pr-info"><b>${esc(b.pet.name)}</b> <span class="lv">Lv.${b.level}</span>${note ? ` <span class="pr-note">${note}</span>` : ''}${miniBars(b.stats)}<small class="pr-book">${favLine(b.pet)}</small></div>` +
+    `<button class="idc-btn${b.pet.idcard ? ' has' : ''}" data-idc="${i}" title="身份证">${icon('idcard')}</button>` +
     (i < 0 ? '<button class="btn small gray" disabled>正在照顾</button>' : `<button class="btn small green" data-switch="${i}">照顾它</button>`) + '</div>';
 }
 /* 点左上角的头像：看看家里所有的宠物，换一只来照顾 */
@@ -5067,7 +5144,11 @@ function openPets() {
   const m = openModal(`<h2>我的宠物</h2><p class="hint" style="margin:0 0 8px">每只宠物都要单独照顾，各有各的等级，最高 Lv.${MAX_LEVEL}。<br>没在照顾的也会慢慢变饿，但不会生病</p>` +
     petRow(S, -1) + S.pals.map((b, i) => petRow(b, i)).join('') +
     '<div class="row"><button class="btn small plain" id="pets-shop">再领养一只</button></div>');
-  m.addEventListener('click', e => { const b = e.target.closest('[data-switch]'); if (b) { closeModal(); switchPet(+b.dataset.switch); } });
+  m.addEventListener('click', e => {
+    const b = e.target.closest('[data-switch]'), c = e.target.closest('[data-idc]');
+    if (c) openIdCard(+c.dataset.idc);
+    else if (b) { closeModal(); switchPet(+b.dataset.switch); }
+  });
   $('#pets-shop', m).onclick = () => { closeModal(); shopTab = 'pet'; switchScene('shop'); };
 }
 function openPal(i) {
@@ -5371,7 +5452,7 @@ function renderShop() {
   } else if (shopTab === 'pet') {
     const n = S.pals.length + 1, full = n >= MAX_PETS;
     h = `<p class="shop-note">同一种宠物也可以多养几只。每只都要单独照顾，各有各的等级和最爱的书。家里现在有 ${n} 只，最多 ${MAX_PETS} 只</p>` +
-      '<p class="shop-note"><button class="btn small green" data-mypets="1">看看我的宠物</button></p>';
+      `<p class="shop-note"><button class="btn small green" data-mypets="1">看看我的宠物</button> <button class="btn small plain" data-idshop="1">${S.pet.idcard ? '看看身份证' : '给 ' + esc(S.pet.name) + ' 办身份证'}</button></p>`;
     for (const k in PETS) {
       const p = PETS[k], have = (S.pet.type === k ? 1 : 0) + S.pals.filter(q => q.pet.type === k).length;
       h += `<div class="sitem"><div class="thumb pet-thumb">${petSVG(k, 'happy')}</div><b>${p.name}</b><small>${p.desc}</small><small>${have ? '已经有 ' + have + ' 只' : ''}</small>` +
@@ -5429,7 +5510,7 @@ function progress(key) {
   if (before < t.need && before + 1 >= t.need) setTimeout(() => toast('任务完成：' + t.name + '，去领奖励吧'), 900);
   updateDots();
 }
-function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'favbook' ? [S.pet].concat(S.pals.map(b => b.pet)).filter(p => p.bookKnown).length : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
+function stickerValue(s) { return s.c === 'level' ? topLevel() : s.c === 'cards' ? Object.keys(S.cards).length : s.c === 'recipes' ? Object.keys(S.cookbook).length : s.c === 'furn' ? S.furn.own.length : s.c === 'cars' ? myCars().length : s.c === 'pals' ? S.pals.length + 1 : s.c === 'idcards' ? [S.pet].concat(S.pals.map(b => b.pet)).filter(p => p.idcard).length : s.c === 'favbook' ? [S.pet].concat(S.pals.map(b => b.pet)).filter(p => p.bookKnown).length : s.c === 'places' ? Object.keys(DESTS).filter(beenTo).length : (S.counters[s.c] || 0); }
 function checkStickers() {
   STICKERS.forEach(s => {
     if (!S.stickers.includes(s.id) && stickerValue(s) >= s.n) {
@@ -5462,7 +5543,7 @@ function openMenu() {
   const m = openModal(`<h2>设置</h2><p class="hint" style="margin:0 0 8px">这一轮已经玩了 ${Math.floor(PT.secs / 60)} 分钟，玩满 ${PLAY_LIMIT / 60} 分钟要休息 ${COOL_DOWN / 60} 分钟</p>
     <div class="row"><button class="btn small plain" id="m-rename">改名字</button><button class="btn small green" id="m-title">回到封面</button></div>
     <h3>给爸爸妈妈的话</h3>
-    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。同一种宠物也可以多养几只。商店的“书”里可以买书，每只宠物最爱的书都不一样。</p>
+    <p style="font-size:15px;text-align:left">进度会自动保存在这台设备的浏览器里。一次旅行大约 2～4 分钟，关掉游戏时间也照常走。每连续玩 15 分钟会强制休息 5 分钟，倒计时结束才能继续（中途离开 5 分钟以上会重新计时）。宠物太脏、太饿、太渴或太累时，会先出现症状并提示还有多久会生病；生病后吃药加休息就好。如果生病后 10 分钟一直不吃药（关掉游戏的时间也算），它会离家出走，带上药和它最爱的食物就能接回来。在手帐的地图上点一个去过的地方可以搬家；住在不同的地方，商店的“本地”里会多出当地才有的东西。商店的“宠物”里可以再领养；每只宠物单独照顾、单独升级（最高 50 级），点左上角的头像可以换一只来照顾。同一种宠物也可以多养几只。商店的“书”里可以买书，每只宠物最爱的书都不一样。给宠物办了身份证（800 橡果，每只单独办）以后，旅行时可以坐飞机：每趟 300 橡果，目的地可以自己挑。</p>
     <div class="row"><button class="btn small gray" id="m-reset">重新领养一只</button></div>`);
   $('#m-rename', m).onclick = () => {
     const m2 = openModal(`<h2>新名字</h2><input id="rn" class="text-input" maxlength="6" value="${esc(S.pet.name)}" autocomplete="off"><div class="row"><button class="btn" id="rn-ok">好啦</button></div>`);
@@ -6087,6 +6168,7 @@ function bindEvents() {
     if (b) { const a = b.dataset.buy.split(':'); buy(a[0], a[1], b); }
     if (e.target.closest('[data-shopmap]')) openMap();
     if (e.target.closest('[data-mypets]')) openPets();
+    if (e.target.closest('[data-idshop]')) openIdCard(-1);
   });
   $('#scene-album').addEventListener('click', e => {
     const t = e.target.closest('.tab'), c = e.target.closest('.pc[data-card]');

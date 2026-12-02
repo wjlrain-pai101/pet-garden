@@ -2767,3 +2767,9 @@ function bookIcon(c, em) {
   return `<path d="M10 5 h26 q4 0 4 4 v30 q0 4 -4 4 h-26z" fill="${c}"/><path d="M10 5 v38" stroke-width="5"/><path d="M14 39 h24" stroke="${C.cream}" stroke-width="2"/>` +
     `<circle cx="26" cy="21" r="11.500" fill="${C.cream}" stroke-width="1.600"/><g transform="translate(15.900 10.900) scale(.420)">${ICONS[em] || ''}</g>`;
 }
+
+/* ---------- 第十批图标：身份证和飞机 ---------- */
+Object.assign(ICONS, {
+  idcard: `<rect x="3" y="9" width="42" height="30" rx="5" fill="${C.cream}"/><rect x="8" y="15" width="13" height="15" rx="3" fill="${C.sky}" stroke-width="1.600"/><circle cx="14.500" cy="20.500" r="3" fill="${C.yellow}" stroke-width="1.200"/><path d="M11 30 q3.500 -6 7 0" stroke-width="1.200"/><path d="M26 17 h14 M26 23 h14 M26 29 h9" stroke-width="2"/><path d="M8 34.500 h32" stroke="${C.coral}" stroke-width="2"/>`,
+  plane: `<path d="M22 19 L18 9 H24 L31 19Z" fill="${C.coral}" stroke-width="1.800"/><path d="M7 21 L3 9 H10 L17 20Z" fill="${C.coral}"/><path d="M4 26 Q4 20 12 19 H34 Q44 19 45 25 Q44 31 34 31 H12 Q4 31 4 26Z" fill="${C.white}"/><path d="M37 21 q6 0 7 4 h-7z" fill="${C.sky}" stroke-width="1.400"/>` + _dots([[18, 24], [24, 24], [30, 24]], 1.800, C.blue) + `<path d="M20 27 L13 42 H21 L32 27Z" fill="${C.coral}"/>`
+});
